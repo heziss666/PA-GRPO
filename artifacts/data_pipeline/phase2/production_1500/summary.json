@@ -1,0 +1,38 @@
+{
+  "schema_version": "production_1500_cpu_preparation_v1",
+  "git_sha": "a26b19d0c055d865394e5ac9e3200ae5fbb307b1",
+  "phase_status": "CPU_PREPARED_GPU_SAMPLING_HOLD",
+  "split_manifest_hash": "94f6dabb281daf22723c3797244c17a9c8fd520a1688c0f509e5d2c5fd1a3bde",
+  "run_ids": {
+    "math": "918ac03216234e365c73bc9fbc883c16a6abc497baf226e9e014345fefd33c2d",
+    "reclor": "0373346b72d337b8bdd703e4ff86430d820779b4a642ff185e593f66bd58776d"
+  },
+  "question_counts": {"math": 1500, "reclor": 1500},
+  "completion_counts": {
+    "planned_candidates": 12000,
+    "generated_candidates": 0,
+    "history_overlap": 0,
+    "holdout_leakage": 0,
+    "math_historical_used": 730,
+    "reclor_historical_used": 720,
+    "math_fresh_train_available": 6020,
+    "reclor_fresh_train_available": 3454,
+    "math_shards": 750,
+    "reclor_shards": 750,
+    "unchanged_history_files": 2350,
+    "unchanged_protected_files": 14,
+    "sequence_limit_violations": 0,
+    "input_length_checks": 6000,
+    "model_engines_created": 0,
+    "focused_tests_passed": 29
+  },
+  "artifact_hashes": {
+    "math_selection": "1d64cb2078f5996d7ac92bcc3534c6eb5840293c04e978d2339316c318afcd81",
+    "reclor_selection": "83f5511b02a7db17d6df7556a5564f0057c6d8f6d70c7e789ee5332d989248a9",
+    "math_tasks": "0626a16f513186103091e77341960efd6c6b1f253d47b92f8561d56e501d10cb",
+    "reclor_tasks": "620c76a34273a74dd93129c9b16ed7fd7f99d0716aaab76b0c3702234e0f7762",
+    "math_envelope": "8a9a957920b3bbbb216080f619bbd01e64b0ef0c20217f6ea9fc50521b533f9c",
+    "reclor_envelope": "690042bb8ec36c7fcfb5d897ed69a92493aac1dad17487d5490d2e4555c1e793"
+  },
+  "real_generation_performed": false
+}
