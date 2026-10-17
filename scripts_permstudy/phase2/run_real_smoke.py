@@ -52,20 +52,38 @@ PRODUCTION_SELECTION_VERSION = "fresh_train_stratified_200_seed42_v1"
 EXPANSION_SELECTION_VERSION = (
     "fresh_train_stratified_500_exclude_production200_seed42_v2"
 )
+LARGE_EXPANSION_SELECTION_VERSION = (
+    "fresh_train_stratified_1500_exclude_production200_expansion500_seed42_v3"
+)
 _PRODUCTION_SOURCES = {
     "math-production-200-v1": Source.MATH,
     "reclor-production-200-v1": Source.RECLOR,
     "math-production-500-v2": Source.MATH,
     "reclor-production-500-v2": Source.RECLOR,
+    "math-production-1500-v3": Source.MATH,
+    "reclor-production-1500-v3": Source.RECLOR,
 }
 _EXPANSION_RECIPES = frozenset({"math-production-500-v2", "reclor-production-500-v2"})
+_LARGE_EXPANSION_RECIPES = frozenset(
+    {"math-production-1500-v3", "reclor-production-1500-v3"}
+)
+_PRODUCTION_COUNTS = {
+    recipe: 1500
+    if recipe in _LARGE_EXPANSION_RECIPES
+    else 500
+    if recipe in _EXPANSION_RECIPES
+    else 200
+    for recipe in _PRODUCTION_SOURCES
+}
 _RECIPE_PROMPT_REVISIONS = {
     "smoke-v1": PROMPT_TEMPLATE_REVISION,
     "llama-reclor-prompt-v2": LLAMA_RECLOR_PROMPT_REVISION,
     "math-completion-v2": MATH_COMPLETION_PROMPT_REVISION,
     **{
         recipe: (
-            f"phase2_{source.value}_production_500_v2+{REQUEST_SEED_VERSION}"
+            f"phase2_{source.value}_production_1500_v3+{REQUEST_SEED_VERSION}"
+            if recipe in _LARGE_EXPANSION_RECIPES
+            else f"phase2_{source.value}_production_500_v2+{REQUEST_SEED_VERSION}"
             if recipe in _EXPANSION_RECIPES
             else f"phase2_{source.value}_production_200_v1+{REQUEST_SEED_VERSION}"
         )
@@ -183,19 +201,23 @@ def prompt_contract_hash(
     )
     if recipe in _PRODUCTION_SOURCES:
         selection = {
-            "selection_algorithm": EXPANSION_SELECTION_VERSION
+            "selection_algorithm": LARGE_EXPANSION_SELECTION_VERSION
+            if recipe in _LARGE_EXPANSION_RECIPES
+            else EXPANSION_SELECTION_VERSION
             if recipe in _EXPANSION_RECIPES
             else PRODUCTION_SELECTION_VERSION,
             "selection_seed": 42,
-            "per_source": 500 if recipe in _EXPANSION_RECIPES else 200,
+            "per_source": _PRODUCTION_COUNTS[recipe],
             "source": _PRODUCTION_SOURCES[recipe].value,
             "exclude_original_smoke": True,
             "exclude_math_fresh_ids": sorted(MATH_COMPLETION_NEW_IDS),
         }
-        if recipe in _EXPANSION_RECIPES:
+        if recipe in _EXPANSION_RECIPES | _LARGE_EXPANSION_RECIPES:
             selection["exclude_prior_production_selection"] = (
                 PRODUCTION_SELECTION_VERSION
             )
+        if recipe in _LARGE_EXPANSION_RECIPES:
+            selection["exclude_prior_expansion_selection"] = EXPANSION_SELECTION_VERSION
     return sha256_hex(
         canonical_json_bytes(
             {
@@ -321,11 +343,14 @@ def render_messages(
     }
     if (diagnostic or reclor_production) and question.source is not Source.RECLOR:
         raise GenerationConfigurationError("Llama prompt diagnostic requires ReClor")
-    math_completion = prompt_template_revision in (
+    math_completion = prompt_template_revision in {
         MATH_COMPLETION_PROMPT_REVISION,
-        _RECIPE_PROMPT_REVISIONS["math-production-200-v1"],
-        _RECIPE_PROMPT_REVISIONS["math-production-500-v2"],
-    )
+        *(
+            _RECIPE_PROMPT_REVISIONS[name]
+            for name, source in _PRODUCTION_SOURCES.items()
+            if source is Source.MATH
+        ),
+    }
     if math_completion and question.source is not Source.MATH:
         raise GenerationConfigurationError("MATH completion diagnostic requires MATH")
     if question.source is Source.MATH:
@@ -671,7 +696,7 @@ def load_phase2_split(root: Path, manifest: Mapping[str, object], *, recipe="smo
         excluded = {a.original_question_id for a in smoke} | set(
             MATH_COMPLETION_NEW_IDS
         )
-        if recipe in _EXPANSION_RECIPES:
+        if recipe in _EXPANSION_RECIPES | _LARGE_EXPANSION_RECIPES:
             prior = select_smoke_questions(
                 tuple(
                     a
@@ -682,13 +707,24 @@ def load_phase2_split(root: Path, manifest: Mapping[str, object], *, recipe="smo
                 split_seed=42,
             )
             excluded.update(a.original_question_id for a in prior)
+        if recipe in _LARGE_EXPANSION_RECIPES:
+            prior_expansion = select_smoke_questions(
+                tuple(
+                    a
+                    for a in result.assignments
+                    if a.original_question_id not in excluded
+                ),
+                per_source=500,
+                split_seed=42,
+            )
+            excluded.update(a.original_question_id for a in prior_expansion)
         # Reuse the existing proportional-stratum allocation. This selects a
         # subset of the frozen training split; it never creates another split.
         fresh = select_smoke_questions(
             tuple(
                 a for a in result.assignments if a.original_question_id not in excluded
             ),
-            per_source=500 if recipe in _EXPANSION_RECIPES else 200,
+            per_source=_PRODUCTION_COUNTS[recipe],
             split_seed=42,
         )
         chosen = tuple(a for a in fresh if a.source is _PRODUCTION_SOURCES[recipe])
@@ -757,7 +793,7 @@ def _generation_plan(
                 "MATH diagnostic question selection differs"
             )
     elif recipe in _PRODUCTION_SOURCES:
-        required_count = 500 if recipe in _EXPANSION_RECIPES else 200
+        required_count = _PRODUCTION_COUNTS[recipe]
         if (
             len(smoke) != required_count
             or len({a.original_question_id for a in smoke}) != required_count

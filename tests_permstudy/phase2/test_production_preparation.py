@@ -362,3 +362,111 @@ def test_training_command_writes_separate_hash_bound_parquet(monkeypatch, tmp_pa
     (tmp_path / ref.relative_path).write_bytes(b"corrupted")
     with pytest.raises(io.IntegrityError):
         cli.dispatch(args, tmp_path)
+
+
+@pytest.mark.parametrize("source", ["math", "reclor"])
+def test_large_expansion_excludes_both_prior_cohorts_and_keeps_train_identity(
+    source, monkeypatch, tmp_path
+):
+    from scripts_permstudy.data import _common as io, plan_generation as phase1
+    from scripts_permstudy.phase2 import run_real_smoke as cli
+
+    questions, assignments, old_smoke = production_pool()
+    more = tuple(
+        factory(i + 1000)
+        for factory in (math_question, reclor_question)
+        for i in range(2100)
+    )
+    questions += more
+    assignments += tuple(
+        replace(assignment(q), stratum=f"cell={i % 2}") for i, q in enumerate(more)
+    )
+    monkeypatch.setattr(io, "records", lambda *args: list(questions))
+    monkeypatch.setattr(
+        phase1,
+        "load_split",
+        lambda *args: (SimpleNamespace(assignments=assignments), old_smoke),
+    )
+    split = {"split_manifest_hash": cli.MATH_COMPLETION_SPLIT_HASH}
+    excluded = {a.original_question_id for a in old_smoke} | set(
+        cli.MATH_COMPLETION_NEW_IDS
+    )
+    for recipe in (f"{source}-production-200-v1", f"{source}-production-500-v2"):
+        prior, _ = cli.load_phase2_split(tmp_path, split, recipe=recipe)
+        excluded.update(q.original_question_id for q in prior)
+    recipe = f"{source}-production-1500-v3"
+    records, chosen = cli.load_phase2_split(tmp_path, split, recipe=recipe)
+    assert len(records) == len(chosen) == 1500
+    assert len({q.original_question_id for q in records}) == 1500
+    assert excluded.isdisjoint(q.original_question_id for q in records)
+    assert all(a.split is Split.TRAIN and a.source.value == source for a in chosen)
+    assert Counter(a.stratum for a in chosen) == {"cell=0": 750, "cell=1": 750}
+    monkeypatch.setattr(
+        phase1,
+        "load_split",
+        lambda *args: (
+            SimpleNamespace(assignments=tuple(reversed(assignments))),
+            old_smoke,
+        ),
+    )
+    assert cli.load_phase2_split(tmp_path, split, recipe=recipe) == (records, chosen)
+
+
+@pytest.mark.parametrize("source,budget", [("math", 1024), ("reclor", 512)])
+def test_large_expansion_plan_has_6000_candidates_without_changing_prompts(
+    source, budget, monkeypatch
+):
+    from scripts_permstudy.phase2 import run_real_smoke as cli
+
+    factory = math_question if source == "math" else reclor_question
+    chosen = tuple(assignment(factory(i + 1000)) for i in range(1500))
+    split = {
+        "split_manifest_hash": cli.MATH_COMPLETION_SPLIT_HASH,
+        "output_manifest_hash": "3" * 64,
+    }
+    recipe = f"{source}-production-1500-v3"
+    plan = cli._generation_plan(split, chosen, recipe=recipe)
+    assert len({p.key for p in plan.candidates}) == 6000
+    assert Counter(p.generator_id for p in plan.candidates) == {
+        "qwen2.5-7b-instruct": 3000,
+        "llama-3.1-8b-instruct": 3000,
+    }
+    assert len(plan.shard_ids) == 750
+    old = cli.build_real_generation_configs(
+        split["split_manifest_hash"], recipe=f"{source}-production-500-v2"
+    )
+    by_generator = {config.generator_id: config for config in old}
+    for config in plan.generator_configs:
+        prior = by_generator[config.generator_id]
+        cli._validate_phase2_config(config)
+        assert (
+            replace(
+                config,
+                prompt_template_revision=prior.prompt_template_revision,
+                prompt_template_hash=prior.prompt_template_hash,
+            )
+            == prior
+        )
+        assert config.max_new_tokens == budget
+        assert config.prompt_template_hash != prior.prompt_template_hash
+        assert cli.render_messages(
+            factory(1000), prompt_template_revision=config.prompt_template_revision
+        ) == cli.render_messages(
+            factory(1000), prompt_template_revision=prior.prompt_template_revision
+        )
+    args = cli.build_parser().parse_args(
+        ["plan", "--split-manifest", "split/fixture/manifest.json", "--recipe", recipe]
+    )
+    assert args.recipe == recipe
+    with pytest.raises(ValueError):
+        cli._generation_plan(split, chosen[:-1], recipe=recipe)
+    with pytest.raises(ValueError):
+        cli._generation_plan(
+            split,
+            (replace(chosen[0], split=Split.INTERNAL_HOLDOUT), *chosen[1:]),
+            recipe=recipe,
+        )
+    monkeypatch.setattr(cli, "LARGE_EXPANSION_SELECTION_VERSION", "changed_v4")
+    assert cli._generation_plan(split, chosen, recipe=recipe).generation_run_id != (
+        plan.generation_run_id
+    )
