@@ -1,0 +1,26 @@
+{
+  "schema_version": "candidate_pair_recovery_evidence_v1",
+  "git_sha": "16697269a9400da062943e31ed8ea50ad6766657",
+  "phase_status": "RECOVERY_IMPLEMENTED_REVIEW_PENDING_NO_RELEASE",
+  "real_generation_performed": false,
+  "run_ids": {
+    "recovery": "e0628de6e6f26e496dcaa504db17af639b698491d284b04172764caaeb5c71e8"
+  },
+  "pair_count": 0,
+  "completion_counts": {
+    "suggestions": {"total": 22, "keep": 3, "exclude": 18, "unsure": 1, "human_approved": 0},
+    "previous500_math": {"before_auto": 148, "before_screened": 110, "scope_items": 38, "potential_items": 17, "combinations": 27, "new_candidate_reviews": 44},
+    "previous500_reclor": {"before_auto": 245, "before_screened": 165, "scope_items": 80, "potential_items": 51, "combinations": 100, "new_candidate_reviews": 149},
+    "current1500_math": {"before_auto": 426, "before_screened": 317, "scope_items": 109, "potential_items": 65, "combinations": 109, "new_candidate_reviews": 173},
+    "current1500_reclor": {"before_auto": 749, "before_screened": 483, "scope_items": 266, "potential_items": 193, "combinations": 378, "new_candidate_reviews": 571},
+    "totals": {"before_auto": 1568, "before_screened": 1075, "scope_items": 493, "potential_items": 326, "combinations": 614, "new_candidate_reviews": 937, "existing_unsure_references": 2, "replacement_provisional": 0, "replacement_approved": 0, "after_approved": 0, "equivalence_holds": 5, "no_alt_positive": 164, "no_alt_negative": 3, "exhausted": 167},
+    "checks": {"focused_tests_passed": 128, "known_false_negatives_excluded": 3, "additional_alias_excluded": 1, "duplicate_source_ids": 0, "historical_hash_mismatches": 0, "gpu_runs": 0, "trainer_exports": 0, "training_runs": 0}
+  },
+  "artifact_hashes": {
+    "scope": "b013b6618e15a01a773fd47a0bf6a5d91740e220e91fc023c03330d4a60ead84",
+    "review_queue": "2746c06c38c8e31bf4ecca03f3033528040767a1b73381d69e80441ab8134c03",
+    "pending_signoff": "e67f3372929a90dc1747711d614482c4d581b81cc3a8e97badf14c0e7bb7b0e2",
+    "code_snapshot": "2cb9ce20f621daa9e1cef106fa198e8a3afeb9817630fa0ebb50052e7a0eeda4",
+    "private_summary": "62913635cd8a5531b82b0df0f310246d2d30440d522ff48e15450f2b826a92d8"
+  }
+}
