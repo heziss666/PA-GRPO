@@ -315,15 +315,33 @@ def _review_evidence(data, proposals):
     return candidates, evidence, add
 
 
-def process_cohort(root, data, proposals, scope_hash, tokenizer):
+def process_cohort(
+    root,
+    data,
+    proposals,
+    scope_hash,
+    tokenizer,
+    *,
+    imported_reviews=(),
+    approved_review_hashes=(),
+    original_decisions=None,
+):
     """One immutable generation/verification namespace; no cross-run pooling."""
     candidates, evidence, add = _review_evidence(data, proposals)
-    failed = sorted(
+    decisions = dict(original_decisions or {})
+    if not set(decisions) <= set(data["pairs"]) or any(
+        v not in {"KEEP", "EXCLUDE", "UNSURE"} for v in decisions.values()
+    ):
+        raise io.IntegrityError()
+    scoped = sorted(
         (n for n in data["quality"]["notes"] if n["outcome"] != "RETAIN_PROVISIONAL"),
         key=lambda n: n["original_question_id"],
     )
+    failed = [
+        n for n in scoped if decisions.get(n["pair_id"]) not in {"KEEP", "UNSURE"}
+    ]
     holds = []
-    for note in failed:
+    for note in scoped:
         question = data["questions"][note["original_question_id"]]
         if question.source is not Source.MATH:
             continue
@@ -368,9 +386,77 @@ def process_cohort(root, data, proposals, scope_hash, tokenizer):
                 holds_hash,
                 hold["reason"],
             )
-    reviews = ReviewIndex(
-        tuple(evidence.values())
-    )  # No independently approved review supplied.
+    trusted = frozenset(approved_review_hashes)
+    keep_keys = {
+        (p.generation_run_id, cid, role)
+        for pid, p in data["pairs"].items()
+        if decisions.get(pid) == "KEEP"
+        for role, cid in (
+            ("positive", p.positive_candidate_id),
+            ("negative", p.negative_candidate_id),
+        )
+    }
+    local_generation = {p.generation_run_id for p in data["pairs"].values()}
+    for item in imported_reviews:
+        if item.generation_run_id not in local_generation:
+            continue
+        key = (item.generation_run_id, item.candidate_id)
+        if key not in candidates:
+            raise io.IntegrityError()
+        c, v = candidates[key]
+        role = "positive" if v.verification_status.value == "correct" else "negative"
+        if (
+            c.plan.split is not Split.TRAIN
+            or item.verification_run_id != v.verification_run_id
+            or item.original_question_id != c.plan.original_question_id
+            or item.question_content_hash != c.plan.question_content_hash
+            or item.response_hash != _response_hash(c)
+            or item.role != role
+            or item.review_policy_version != REVIEW_POLICY_VERSION
+            or (item.authority == "human" and item.provenance_hash not in trusted)
+        ):
+            raise io.IntegrityError()
+        # Only an independently signed KEEP adjudication may resolve its exact
+        # previous uncertain annotation. Hard exclusions/diagnostic holds stay.
+        if (
+            item.authority == "human"
+            and (*key, role) in keep_keys
+            and item.verdict in {"PASS", "INCORRECT_CONFIRMED"}
+        ):
+            for oldkey, old in tuple(evidence.items()):
+                if oldkey[:2] == (key, role) and old.verdict == "UNSURE":
+                    del evidence[oldkey]
+        index_key = (key, role, item.authority)
+        if index_key in evidence and evidence[index_key] != item:
+            raise io.IntegrityError()
+        evidence[index_key] = item
+    reviews = ReviewIndex(tuple(evidence.values()), approved_review_hashes=trusted)
+    confirmed_originals = []
+    for pid, disposition in sorted(decisions.items()):
+        if disposition != "KEEP":
+            continue
+        original = data["pairs"][pid]
+        groups = pairs.build_dedup_groups(data["joined"][original.original_question_id])
+        from permstudy.data_pipeline.recovery import _group_evidence
+
+        states = []
+        for role in ("positive", "negative"):
+            key = (
+                original.generation_run_id,
+                getattr(original, role + "_candidate_id"),
+            )
+            group = next(g for g in groups if key in g.member_keys)
+            states.append(_group_evidence(group, reviews)[:2])
+        if states != [("PASS", True), ("INCORRECT_CONFIRMED", True)]:
+            raise io.IntegrityError()
+        confirmed_originals.append(
+            dict(
+                pair=original.to_dict(),
+                status="HUMAN_CONFIRMED_ORIGINAL_NOT_RELEASED",
+                approved_review_hashes=sorted(trusted),
+                training_authorized=False,
+            )
+        )
     bindings = {
         "generation": data["generation"]["output_manifest_hash"],
         "verification": data["verification"]["output_manifest_hash"],
@@ -382,6 +468,12 @@ def process_cohort(root, data, proposals, scope_hash, tokenizer):
         "equivalence_holds": holds_hash,
         "equivalence_policy": sha256_hex(EQUIVALENCE_POLICY_VERSION.encode()),
     }
+    if original_decisions is not None:
+        parents["original_adjudications"] = sha256_hex(canonical_json_bytes(decisions))
+    if "replay_inputs_hash" in data:
+        if not io.HASH.fullmatch(data["replay_inputs_hash"]):
+            raise io.IntegrityError()
+        parents["review_replay_inputs"] = data["replay_inputs_hash"]
     config = recovery_stage_config(
         phase2.PAIR_TOKENIZER_REVISION,
         bindings,
@@ -494,6 +586,9 @@ def process_cohort(root, data, proposals, scope_hash, tokenizer):
     counts["review_pending"] = len(queue)
     counts["replaceable_candidates"] = counts["potential_questions"]
     counts["existing_uncertain_candidates"] = len(existing_pending)
+    if original_decisions is not None:
+        counts["original_confirmed"] = len(confirmed_originals)
+        counts["original_unsure_hold"] = sum(v == "UNSURE" for v in decisions.values())
     if approved:
         raise io.IntegrityError()  # This CLI has no human-signoff input.
     parent_refs = {
@@ -525,6 +620,12 @@ def process_cohort(root, data, proposals, scope_hash, tokenizer):
         _persist_rows(root, f"{prefix}/provisional_pairs.jsonl", provisional),
         _persist_rows(root, f"{prefix}/pairs.jsonl", approved),
     ]
+    if original_decisions is not None:
+        refs.append(
+            _persist_rows(
+                root, f"{prefix}/confirmed_originals.jsonl", confirmed_originals
+            )
+        )
     io.persist_manifest(
         root,
         "pairs",

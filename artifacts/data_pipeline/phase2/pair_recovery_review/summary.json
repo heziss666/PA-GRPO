@@ -1,0 +1,32 @@
+{
+  "schema_version": "candidate_review_replay_evidence_v1",
+  "git_sha": "1eb313eea40d759fad3f4563fcbc8625156cbedb",
+  "phase_status": "AI_REVIEW_REPLAY_COMPLETE_NO_RELEASE",
+  "real_generation_performed": false,
+  "run_ids": {"review_replay": "be35713ed7acd69942d77e8c230293d27eee08936ae99cf86eeffc4d9fbaa977"},
+  "pair_count": 243,
+  "completion_counts": {
+    "original_decisions": {"total": 22, "keep": 3, "exclude": 18, "unsure": 1},
+    "review_batches": {"first": 643, "fallback": 31, "total": 674},
+    "ai_verdicts": {"block": 109, "false_incorrect": 1, "incorrect_confirmed": 321, "pass": 243},
+    "previous500_math": {"active_items": 38, "original_confirmed": 0, "ai_provisional": 12, "exhausted": 26},
+    "previous500_reclor": {"active_items": 77, "original_confirmed": 3, "ai_provisional": 43, "exhausted": 34},
+    "current1500_math": {"active_items": 109, "original_confirmed": 0, "ai_provisional": 42, "exhausted": 67},
+    "current1500_reclor": {"active_items": 265, "original_confirmed": 0, "original_unsure_hold": 1, "ai_provisional": 146, "exhausted": 119},
+    "totals": {"scoped_items": 493, "active_items": 489, "original_confirmed": 3, "original_unsure_hold": 1, "ai_provisional": 243, "replacement_human_approved": 0, "exhausted": 246, "next_items": 0},
+    "checks": {"focused_tests_passed": 25, "protected_and_source_refs_verified": 24, "historical_hash_mismatches": 0, "duplicate_selected_ids": 0, "non_strict_provisional": 0, "gpu_runs": 0, "trainer_exports": 0, "training_runs": 0}
+  },
+  "artifact_hashes": {
+    "scope": "b013b6618e15a01a773fd47a0bf6a5d91740e220e91fc023c03330d4a60ead84",
+    "inputs": "9fee94f7f6dd666e10a4ba770a950fa142966c5a435f5603b8ceb2da092d23e9",
+    "human_signoff": "3fc56ad4cf2d7bff0cd3e82b871227f391708034dc8284cdabc8471bcc7ed04d",
+    "confirmed_originals": "bc6851ac79467d8ce19eb13bbd302a0fbaae7c54170805bf6bd50fa95790ce92",
+    "exhausted": "3df2ae9f9ce149b6c97926f92e108e4d55392ca0ae34e43dc6471baae39831a1",
+    "next_review_queue": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "pending_signoff": "697c6308c6b65af85c88e4ff78a6aed5fa7fc275d017417f4b29dbfa588798da",
+    "provisional_replacements": "ec90eb6a7d307b0f12d5d3583d83b8b12c8dc51528a4ab3bac4fabe1338753a4",
+    "summary": "fa1d0d0ef151f4b060f2dda50f9029e64471ad234a8b52d49ad2575a8933ae85",
+    "acceptance_summary": "499eec0cdfee2e77e2f6cad036d8ed1c8ce1b3c1bd7ffdd314d7a3a4e351dd5b",
+    "code_snapshot": "8b00b86d5780627b66d4983af5e3f8af7fe02ae5c1f6fe36bc82a703ddb4d91a"
+  }
+}
