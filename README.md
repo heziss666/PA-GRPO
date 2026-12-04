@@ -1,5 +1,7 @@
 # PA-GRPO: Permutation-Aware Group Relative Policy Optimization
 
+本工作分支的五臂 Judge 实验已完成阶段性结项。997 对单 seed 对照中，Global-only 在三个外部评测分组的 CCA 均居五个训练方法首位。研究报告、负结果、可复算的评分表和投递材料见[五臂 Judge 实验](research/five_arm_judge/README.md)。
+
 PA-GRPO mitigates **selection bias** in LLMs by jointly modeling permutation
 variants of the same instance as a Permutation Group, encouraging
 permutation-invariant decisions on MCQ and pairwise LLM-as-a-Judge tasks.
