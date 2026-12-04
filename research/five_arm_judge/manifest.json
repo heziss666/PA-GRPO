@@ -1,0 +1,39 @@
+{
+  "scope": "exploratory_research_closeout",
+  "training_release": "HOLD_FOR_HUMAN_REVIEW",
+  "formal_human_signatures": 0,
+  "extra_gpu_minutes": 0,
+  "checks": {
+    "archived_steps": 625,
+    "public_ordered_judgments": 43260,
+    "public_original_scorer_replay": "identical including paired intervals",
+    "cpu_advantage_tests": 21
+  },
+  "sha256": {
+    "analysis/collect.py": "45579b3fc6c20824bb5a1764b2a5051eebbb9982efb4af12266f9fff978b76c1",
+    "analysis/render_results.py": "c680e8ff5667618f9604761588a87d403e1956a318228696e320e05dfb75fd5e",
+    "config/five_arms.json": "72164264da8a8dec351ad4f173e843de474345d07476d6b4c3a297cc45f967fe",
+    "evaluation/rewardbench_weights.json": "42dac09d8ff3d2b89277a7b29378d7718d671385b49e70bc9eab8c43a45288d2",
+    "evaluation/run_public.py": "be5888a87d016f8241a48dba09c69316dc3f1cb831851b19356d6b7a2dd6da23",
+    "evaluation/score.py": "af798ec120255ac3208d93ddba2a53dd8f21f99d6dafac7e4b818db3bafb48a8",
+    "figures/judge_results.png": "a0ac19addcaf6e8f9d4dccf224e25295e5728d4c74a7256064a4c2fed957126f",
+    "figures/TRAINING_TRAJECTORY.png": "7594b95872724758a1c460b3e2cddd6ae7afa1140cfe629ec5e9de36dfae43c0",
+    "FINAL_REPORT.md": "09bb12e6e5936a2bba4995e7f7c98c34c50334a8bf6f95a6975fd5501815e60c",
+    "INTERVIEW_QA.md": "15b9653b4839263ccc427b8c1f7ec768edc02bdfff044a7367a19db97539ced3",
+    "LICENSE": "3ddf9be5c28fe27dad143a5dc76eea25222ad1dd68934a047064e56ed2fa40c5",
+    "LIMITATIONS_AND_FUTURE_WORK.md": "b668b5e614ace5592cc5929a75a0dae72076395bb6cd83e237692232152d3518",
+    "Notice.txt": "e703161a73caed832485dbe558e2fcb8616568cb028437119ee7f419752242d0",
+    "permstudy/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "permstudy/advantages.py": "d9c089580ba2e21fbab37c24a0862e1042699f736a01ca832f84bb38f71f73df",
+    "permstudy/trainer_advantage.py": "d1833c18457d9693ec19bd8d12fcc256a21b7cfa963d932d877026e6900ec203",
+    "README.md": "430307c75a702d9f7ed12b9ccc4392ea702218f1e9298e34aaca56abc7c1efed",
+    "results/aggregate.json": "959b83b1c4c608759689ceb216dcc043451a92f83ded5f55ec9d63faa8a10fed",
+    "results/input_digests.json": "cc307783395c86457e6f6b81aaf01d11f227a333fac6aef809b6276c6019e4cb",
+    "results/TRAJECTORY_METRICS.csv": "92ecf5d46482c83fffefb10968fe2262c89d2118dc95589d25a3619743558fa4",
+    "RESULTS.md": "892fe44b289ed6de43281dc652f5258ba9de44852564910a9a646ac848a92888",
+    "RESUME_PROJECT.md": "86498553edf72f746b5a520563b3dc4d104bc1a73c6ce2c80753deb105bd609e",
+    "tests/test_controlled_advantages.py": "bad31db09028ff3f260239b370fcfb666e36f4a5b827a309990029b9b764aa90",
+    "tests/test_report_decomposition.py": "7222f9c5cdbf9428ca5eb51b4a6def6fa82c51c8af0b769183bdfb8627593a21",
+    ".gitattributes": "705fd4d6451a31d36b3df7de96f83f30ac976c9b4a6d1e51671d8e2f33e2d0da"
+  }
+}
