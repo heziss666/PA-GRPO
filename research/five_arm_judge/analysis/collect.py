@@ -84,10 +84,15 @@ def main():
     train = {m:training(root,m,extras[m]) for m in MODES}
     dev = read(root/"dev/paired_results.json")["methods"]
     ref = read(args.public_eval/"results.json")
-    expected = {(r["group"],r["id"]):r["qid"] for r in
+    expected = {(r["group"],r["id"]):(r["qid"],r["subset"]) for r in
                 map(json.loads,(args.public_eval/"pairs.jsonl").read_bytes().splitlines())}
     assert len(expected)==3605
     counts = {m:{g:Counter() for g in GROUPS} for m in ("base",*MODES)}
+    subset_counts = {
+        m:{g:{s:Counter() for s in ref["metrics"][m][g]["subsets"]} for g in GROUPS}
+        for m in counts
+    }
+    paired = {"global_only": {}, "pa_controlled": {}}
     seen = {m:set() for m in counts}
     with tarfile.open(args.public_eval/"public_predictions.tgz") as archive:
         for member in archive:
@@ -96,11 +101,15 @@ def main():
             _,mode,_ = member.name.split("/")
             for r in json.load(archive.extractfile(member)):
                 key = r["group"],r["id"]
-                assert key not in seen[mode] and expected[key]==r["qid"]
+                assert key not in seen[mode] and expected[key]==(r["qid"],r["subset"])
                 seen[mode].add(key)
                 a,b = r["choices"]
                 assert a in ("A","B",None) and b in ("A","B",None)
-                counts[mode][key[0]][(a or "X")+(b or "X")] += 1
+                outcome = (a or "X") + (b or "X")
+                counts[mode][key[0]][outcome] += 1
+                subset_counts[mode][key[0]][r["subset"]][outcome] += 1
+                if mode in paired:
+                    paired[mode][key] = outcome
     for mode,groups in counts.items():
         assert seen[mode] == expected.keys()
         for g,c in groups.items():
@@ -109,8 +118,29 @@ def main():
             assert c["AB"]/n == ref["metrics"][mode][g]["all"]["cca"]
             avg = sum(v*((a=="A")+(b=="B")) for (a,b),v in c.items())/(2*n)
             assert avg == ref["metrics"][mode][g]["all"]["mean_accuracy"]
+            for subset, sc in subset_counts[mode][g].items():
+                metrics = ref["metrics"][mode][g]["subsets"][subset]
+                size = sum(sc.values())
+                assert size == metrics["pairs"] and sc["AB"]/size == metrics["cca"]
+                assert sum(v*((a=="A")+(b=="B")) for (a,b),v in sc.items())/(2*size) == metrics["mean_accuracy"]
+                assert sum(k.count("X")*v for k,v in sc.items())/(2*size) == metrics["invalid"]
+    lost = {g:Counter() for g in GROUPS}
+    gained = Counter()
+    for key, before in paired["global_only"].items():
+        after = paired["pa_controlled"][key]
+        if before == "AB" and after != "AB":
+            lost[key[0]]["invalid" if "X" in after else after] += 1
+        if before != "AB" and after == "AB":
+            gained[key[0]] += 1
+    for group in GROUPS:
+        assert gained[group] - sum(lost[group].values()) == (
+            counts["pa_controlled"][group]["AB"] - counts["global_only"][group]["AB"]
+        )
     write(dest/"aggregate.json",dict(training=train,dev=dev,public_counts=counts,
-          public_metrics=ref["metrics"],pa_minus_global=ref["PA_minus_Global_CCA"]))
+          public_metrics=ref["metrics"],pa_minus_global=ref["PA_minus_Global_CCA"],
+          public_subset_counts=subset_counts, pa_cca_transitions={
+              g:{"lost":lost[g], "gained":gained[g]} for g in GROUPS
+          }))
     files = [root/"reports/algorithm_and_resume.json",root/"dev/paired_results.json",
              args.public_eval/"results.json",args.public_eval/"public_predictions.tgz"]
     write(dest/"input_digests.json",{f.name:hashlib.sha256(f.read_bytes()).hexdigest() for f in files})

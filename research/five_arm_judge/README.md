@@ -14,8 +14,11 @@
 
 ## 阅读入口
 
+[GitHub 研究首页](../../README.md)汇总论文动机、对照、领域表现和机制分析。
+
 - [研究报告、公式和训练日志分析](FINAL_REPORT.md)
 - [完整结果表与关键图](RESULTS.md)
+- [领域分组与双序指标](DOMAIN_RESULTS.md)
 - [局限、独立终评与后续研究优先级](LIMITATIONS_AND_FUTURE_WORK.md)
 - [简历表述](RESUME_PROJECT.md) · [面试问答](INTERVIEW_QA.md)
 
@@ -27,7 +30,7 @@
 | [算法单测](tests/test_controlled_advantages.py) | 现有 CPU 单测，包括 EIS、ALC、恒定奖励和身份约束 |
 | [五臂配置](config/five_arms.json) | 实际配置的可分享字段、有效方法参数和共同批次摘要 |
 | [原始公开基准推理脚本](evaluation/run_public.py) / [原始计分脚本](evaluation/score.py) | 保留历史提示词、AB/BA 构造、LoRA 哈希校验及评分协议。推理脚本依赖原 GPU 工作区的 guard997、项目解析器、权重及输入文件 |
-| [计分与汇总](analysis/collect.py) / [表图复现](analysis/render_results.py) | 从本地归档核对双序预测，再用脱敏计数重建结果表与图 |
+| [计分与汇总](analysis/collect.py) / [研究首页图表](analysis/render_readme.py) / [完整结果表](analysis/render_results.py) | 从本地归档核对双序预测，并用公开聚合计数重建表图 |
 | [聚合结果](results/aggregate.json) / [输入摘要](results/input_digests.json) | 按组计数、诊断、配对区间和原始归档 SHA256 |
 | [训练轨迹](results/TRAJECTORY_METRICS.csv) | M2/M3/M4 每一步的计数及 16 步滚动统计 |
 
@@ -36,7 +39,8 @@
 在本文件所在目录运行。结果表与图仅依赖 Python 和 Matplotlib。下面的第一条安装命令适用于单独的 CPU 分析环境。
 
 ```bash
-python -m pip install matplotlib
+python -m pip install matplotlib==3.11.2
+python analysis/render_readme.py
 python analysis/render_results.py
 ```
 

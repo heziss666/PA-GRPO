@@ -10,7 +10,7 @@
     "cpu_advantage_tests": 21
   },
   "sha256": {
-    "analysis/collect.py": "45579b3fc6c20824bb5a1764b2a5051eebbb9982efb4af12266f9fff978b76c1",
+    "analysis/collect.py": "a3ed596968e1780b2813326337b6b6402357d8f2a25d94e0485eeefd5094231b",
     "analysis/render_results.py": "c680e8ff5667618f9604761588a87d403e1956a318228696e320e05dfb75fd5e",
     "config/five_arms.json": "72164264da8a8dec351ad4f173e843de474345d07476d6b4c3a297cc45f967fe",
     "evaluation/rewardbench_weights.json": "42dac09d8ff3d2b89277a7b29378d7718d671385b49e70bc9eab8c43a45288d2",
@@ -26,14 +26,22 @@
     "permstudy/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "permstudy/advantages.py": "d9c089580ba2e21fbab37c24a0862e1042699f736a01ca832f84bb38f71f73df",
     "permstudy/trainer_advantage.py": "d1833c18457d9693ec19bd8d12fcc256a21b7cfa963d932d877026e6900ec203",
-    "README.md": "430307c75a702d9f7ed12b9ccc4392ea702218f1e9298e34aaca56abc7c1efed",
-    "results/aggregate.json": "959b83b1c4c608759689ceb216dcc043451a92f83ded5f55ec9d63faa8a10fed",
+    "README.md": "912ec045a465087e8c7d61c0baf45cd3da93292234128676926335526f8ba946",
+    "results/aggregate.json": "294aede9acdd69556dc52a6a6834e84c245c4b5f19eccb9de149c6e1235ada16",
     "results/input_digests.json": "cc307783395c86457e6f6b81aaf01d11f227a333fac6aef809b6276c6019e4cb",
     "results/TRAJECTORY_METRICS.csv": "92ecf5d46482c83fffefb10968fe2262c89d2118dc95589d25a3619743558fa4",
     "RESULTS.md": "892fe44b289ed6de43281dc652f5258ba9de44852564910a9a646ac848a92888",
     "RESUME_PROJECT.md": "86498553edf72f746b5a520563b3dc4d104bc1a73c6ce2c80753deb105bd609e",
     "tests/test_controlled_advantages.py": "bad31db09028ff3f260239b370fcfb666e36f4a5b827a309990029b9b764aa90",
     "tests/test_report_decomposition.py": "7222f9c5cdbf9428ca5eb51b4a6def6fa82c51c8af0b769183bdfb8627593a21",
-    ".gitattributes": "705fd4d6451a31d36b3df7de96f83f30ac976c9b4a6d1e51671d8e2f33e2d0da"
+    ".gitattributes": "705fd4d6451a31d36b3df7de96f83f30ac976c9b4a6d1e51671d8e2f33e2d0da",
+    "DOMAIN_RESULTS.md": "7acde5c837fef5f6be4d3158cc722f4a8de780c978b397ea3745205aaea396b4",
+    "analysis/render_readme.py": "ab7f3f13855ea635ee9c0f82c9065ba343854fc355434fb5d20e81c9d082ec8e",
+    "figures/overview.png": "90d20376df1aa6c4408d3ea116fd23c75ea41f6f5e5128a0504985c0a1553847",
+    "figures/domains.png": "64ecf20481934d10a864e77bd59ff0b30b3fb67ec315055b428cde7d19a7980f",
+    "figures/local_weight.png": "ee899e155615634e22d78b57effd1ced929cbddddbb5a7895c254997628bae56",
+    "figures/pa_consistency.png": "cd1ea8cc926cb9fe783896d47a88f14643f04fda412944bc67b112a3d9ffea22",
+    "figures/swap_behavior.png": "85c5948778193c54a0a89360f58bcaad9aefc51808ed605579b7e1c37ad58494",
+    "figures/training_vs_evaluation.png": "df51b7d179c6a3826a12498bebb1e8867e9e58cfc83dc7bd432c770519474faf"
   }
 }
