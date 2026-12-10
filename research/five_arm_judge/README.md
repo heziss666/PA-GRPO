@@ -1,4 +1,4 @@
-# PA-GRPO · 换序以后，Judge 还选得对吗？
+# LLM-as-Judge 的位置偏差与换序鲁棒性
 
 一个偏好 Judge 可以在单次排序中取得较高准确率，同时对回答放在 A 还是 B 十分敏感。本项目把同一对回答交换位置，在相同模型、数据和更新预算下比较五种 GRPO 训练信号，并通过逐题配对评测检验这种敏感性。
 
@@ -36,7 +36,7 @@
 
 ## 复现
 
-在本文件所在目录运行。结果表与图仅依赖 Python 和 Matplotlib。下面的第一条安装命令适用于单独的 CPU 分析环境。
+在本文件所在目录运行。重建结果表与图需 Python、Matplotlib 和中文字体，例如 Noto Sans CJK SC、Noto Sans SC 或 Microsoft YaHei。
 
 ```bash
 python -m pip install matplotlib==3.11.2

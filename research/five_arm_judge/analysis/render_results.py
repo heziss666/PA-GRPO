@@ -4,11 +4,14 @@ from pathlib import Path
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+from render_readme import GROUP_LABELS, configure_chinese_font
+
+configure_chinese_font()
 
 ROOT = Path(__file__).resolve().parents[1]
 data = json.loads((ROOT/"results/aggregate.json").read_bytes())
 arms = ("base","local_only","global_only","eis","alc","pa_controlled")
-names = ("Base","Vanilla GRPO","Global-only","EIS","ALC","PA-NoGate")
+names = ("基座","Vanilla GRPO","Global-only","EIS","ALC","PA-NoGate")
 groups = ("gpt","claude","rewardbench")
 headers = ("JudgeBench GPT","JudgeBench Claude","RewardBench")
 lines = ["# 五臂结果与冻结基座", "",
@@ -52,7 +55,7 @@ for g,h in zip(groups,headers):
     table(h,["方法","双对 / 总数","CCA","平均准确率","AB","BA","两次 A","两次 B","双错且均有效","无效输出数"],
           [[name,*public_row(m,g)] for name,m in zip(names,arms)])
 table("RewardBench 按原子集权重计算的平均准确率",
-      ["方法","Chat","Chat Hard","Safety","Reasoning","四类等权平均"],
+      ["方法","对话（Chat）","困难对话（Chat Hard）","安全（Safety）","推理（Reasoning）","四类等权平均"],
       [[name,*[f"{v:.2%}" for v in
         [*[data["public_metrics"][m]["rewardbench"]["section_accuracy"][k] for k in
            ("Chat","Chat Hard","Safety","Reasoning")], data["public_metrics"][m]["rewardbench"]["four_section_mean"]]]]
@@ -75,20 +78,20 @@ for i,m in enumerate(arms):
     y=[100*dev["numerator"]/dev["denominator"]]+[100*data["public_metrics"][m][g]["all"]["cca"] for g in groups]
     ax[0].bar([x+(i-2.5)*.13 for x in range(4)],y,.12,color=colors[i],label=names[i])
 a=ax[0]
-a.set_xticks(range(4),["Dev","JB GPT","JB Claude","RewardBench"])
+a.set_xticks(range(4),[label.replace("JudgeBench ", "JudgeBench\n") for label in GROUP_LABELS])
 a.set_ylim(0,100)
-a.set_ylabel("Both orders correct (%)")
-a.set_title("Pairwise correctness across answer orders")
+a.set_ylabel("双序均正确率 CCA (%)")
+a.set_title("各评测组的双序判断正确率")
 a.legend(ncol=3,fontsize=8,frameon=False)
 a=ax[1]
-for i,(key,label,color) in enumerate([("AA","Always A","#86a6b6"),("BB","Always B","#bb502b")]):
+for i,(key,label,color) in enumerate([("AA","固定选 A","#86a6b6"),("BB","固定选 B","#bb502b")]):
     y=[100*data["public_counts"][m]["claude"].get(key,0)/270 for m in arms]
     a.barh([j+(i-.5)*.33 for j in range(6)],y,.31,label=label,color=color)
 a.set_yticks(range(6),names)
 a.invert_yaxis()
-a.set_xlabel("Share of 270 answer pairs (%)")
+a.set_xlabel("占 270 对回答的比例 (%)")
 a.set_xlim(0,100)
-a.set_title("JudgeBench Claude position choices")
+a.set_title("JudgeBench Claude 固定选位比例")
 a.legend(fontsize=8,frameon=False)
 for a in ax:
     a.spines[["top","right"]].set_visible(False)

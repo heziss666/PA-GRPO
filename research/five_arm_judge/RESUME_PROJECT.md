@@ -1,4 +1,4 @@
-# 简历项目 · LLM Judge 的位置偏差评测与 GRPO 五臂对照
+# 简历项目 · LLM-as-Judge 的位置偏差与换序鲁棒性
 
 ## LLM Evaluation 岗位
 

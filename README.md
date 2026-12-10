@@ -1,10 +1,10 @@
-# PA-GRPO：大模型裁判的换序鲁棒性研究
+# LLM-as-Judge 的位置偏差与换序鲁棒性
 
-*全局优势、局部修正与一致性奖励的五臂对照实验*
+*全局优势、局部修正和一致性奖励的五臂 GRPO 对照*
 
 ## 项目概述
 
-把两份回答交换位置，Judge 还能选对同一份回答吗？我们固定模型、数据与更新预算，比较五种 GRPO 训练方法，追踪局部优势、跨排列优势和一致性奖励如何影响换序判断。
+把两份回答交换位置，LLM-as-Judge 还能选对同一份回答吗？我们固定模型、数据与更新预算，比较五种 GRPO 训练方法，追踪局部优势、跨排列优势和一致性奖励如何影响换序判断。
 
 | 基座 | 训练方法 | 训练回答对 | 训练 Rollout | H800 训练时间 | 公开评测对 |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -20,9 +20,9 @@
 
 ```mermaid
 flowchart LR
-    Pair["同一原题与正负回答"] --> AB["AB · 正例在 A<br/>Local 组 · 8 条 rollout"]
-    Pair --> BA["BA · 正例在 B<br/>Local 组 · 8 条 rollout"]
-    AB --> Global["Global 组 · 同题 16 条 rollout"]
+    Pair["同一原题与正负回答"] --> AB["AB · 正例在 A<br/>局部分组 · 8 条采样"]
+    Pair --> BA["BA · 正例在 B<br/>局部分组 · 8 条采样"]
+    AB --> Global["全局分组 · 同题 16 条采样"]
     BA --> Global
 ```
 
@@ -92,10 +92,10 @@ flowchart LR
 
 <!-- BEGIN CCA TABLE -->
 
-|CCA|Dev (253)|JB GPT (350)|JB Claude (270)|RewardBench (2985)|
+|CCA|开发集 (253)|JudgeBench GPT (350)|JudgeBench Claude (270)|RewardBench (2985)|
 |---|---|---|---|---|
-|Base|45.85%|26.86%|**32.22%**|58.22%|
-|Vanilla|55.73%|27.43%|21.11%|68.07%|
+|基座|45.85%|26.86%|**32.22%**|58.22%|
+|Vanilla GRPO|55.73%|27.43%|21.11%|68.07%|
 |Global-only|58.89%|**36.57%**|30.74%|**72.80%**|
 |EIS|42.29%|24.86%|15.93%|67.57%|
 |ALC|58.10%|25.71%|26.30%|69.18%|
@@ -206,7 +206,7 @@ EIS 和 ALC 的训练奖励均高于 Global-only，外部 CCA 均低于它。训
 | 数据与图表复算 | [聚合结果](research/five_arm_judge/results/aggregate.json) · [逐步 CSV](research/five_arm_judge/results/TRAJECTORY_METRICS.csv) · [哈希清单](research/five_arm_judge/manifest.json) |
 | 研究材料 | [结项报告](research/five_arm_judge/FINAL_REPORT.md) · [简历](research/five_arm_judge/RESUME_PROJECT.md) · [面试问答](research/five_arm_judge/INTERVIEW_QA.md) |
 
-从仓库根目录运行以下命令可重绘图表并重建数值表。
+安装 Noto Sans CJK SC、Noto Sans SC 或 Microsoft YaHei 等中文字体后，从仓库根目录运行以下命令可重绘图表并重建数值表。
 
 ```bash
 python -m pip install matplotlib==3.11.2

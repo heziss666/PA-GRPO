@@ -10,19 +10,20 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.colors import LinearSegmentedColormap
+from matplotlib.font_manager import get_font_names
 
 ROOT = Path(__file__).resolve().parents[1]
 MODES = ("base", "local_only", "global_only", "eis", "alc", "pa_controlled")
-LABELS = ("Base", "Vanilla", "Global-only", "EIS", "ALC", "PA-NoGate")
+LABELS = ("基座", "Vanilla GRPO", "Global-only", "EIS", "ALC", "PA-NoGate")
 GROUPS = ("dev", "gpt", "claude", "rewardbench")
-GROUP_LABELS = ("Dev", "JB GPT", "JB Claude", "RewardBench")
+GROUP_LABELS = ("开发集", "JudgeBench GPT", "JudgeBench Claude", "RewardBench")
 COLORS = ("#68798B", "#86A3AA", "#00746C", "#B55035", "#574A97", "#9B691B")
 OUTCOMES = (
-    ("AB", "Both correct", "#00746C"),
-    ("BA", "Both wrong", "#C36C45"),
-    ("AA", "Always A", "#7CA7C4"),
-    ("BB", "Always B", "#55468D"),
-    ("invalid", "Invalid pair", "#CED4DA"),
+    ("AB", "两序均正确", "#00746C"),
+    ("BA", "两序均错误", "#C36C45"),
+    ("AA", "固定选 A", "#7CA7C4"),
+    ("BB", "固定选 B", "#55468D"),
+    ("invalid", "至少一序无效", "#CED4DA"),
 )
 PALETTE = LinearSegmentedColormap.from_list("teal", ["#F4F7F7", "#A6D8CE", "#08665D"])
 plt.rcParams.update({
@@ -31,6 +32,16 @@ plt.rcParams.update({
     "xtick.color": "#253444", "ytick.color": "#253444",
     "text.color": "#162638", "font.size": 11,
 })
+
+
+def configure_chinese_font():
+    installed = set(get_font_names())
+    families = ("Noto Sans CJK SC", "Microsoft YaHei", "PingFang SC", "Noto Sans SC", "SimHei")
+    for family in families:
+        if family in installed:
+            plt.rcParams["font.family"] = [family, "DejaVu Sans"]
+            return
+    raise RuntimeError("绘制中文图表需要安装 Noto Sans CJK SC 或 Microsoft YaHei 等中文字体。")
 
 
 def counts_metrics(counts):
@@ -93,8 +104,9 @@ def headline(data):
     ]
     titles = [f"{label} ({value[0]})" for label, value in zip(GROUP_LABELS, metrics[0])]
     fig, axes = plt.subplots(1, 2, figsize=(11.5, 4.1), layout="constrained")
-    for axis, index, title in zip(axes, (1, 3), ("Both orders correct · CCA (%)", "Same underlying response (%)")):
-        heatmap(axis, [[m[index]*100 for m in row] for row in metrics], GROUP_LABELS, title)
+    labels = [label.replace("JudgeBench ", "JudgeBench\n") for label in GROUP_LABELS]
+    for axis, index, title in zip(axes, (1, 3), ("双序均正确率 CCA (%)", "两序选中同一回答的比例 (%)")):
+        heatmap(axis, [[m[index]*100 for m in row] for row in metrics], labels, title)
     save(fig, "overview.png")
 
     rows = []
@@ -108,13 +120,15 @@ def headline(data):
 
 
 def domains(data, overall):
-    related = (("dev","math","Dev MATH"), ("dev","reclor","Dev ReClor"),
-               ("gpt","livebench-math","GPT Math"), ("claude","livebench-math","Claude Math"),
-               ("gpt","livebench-reasoning","GPT Reason"), ("claude","livebench-reasoning","Claude Reason"))
-    cross = (("gpt","knowledge","GPT Knowledge"), ("claude","knowledge","Claude Knowledge"),
-             ("gpt","livecodebench","GPT Coding"), ("claude","livecodebench","Claude Coding"))
+    related = (("dev","math","开发集 MATH"), ("dev","reclor","开发集 ReClor"),
+               ("gpt","livebench-math","GPT 数学"), ("claude","livebench-math","Claude 数学"),
+               ("gpt","livebench-reasoning","GPT 推理"), ("claude","livebench-reasoning","Claude 推理"))
+    cross = (("gpt","knowledge","GPT 知识"), ("claude","knowledge","Claude 知识"),
+             ("gpt","livecodebench","GPT 编程"), ("claude","livecodebench","Claude 编程"))
     reward_weights = json.loads((ROOT/"evaluation/rewardbench_weights.json").read_bytes())
-    reward = [("rewardbench", names, name) for name, names in reward_weights["SUBSET_MAPPING"].items()]
+    category_labels = {"Chat":"对话", "Chat Hard":"困难对话", "Safety":"安全", "Reasoning":"推理"}
+    reward = [("rewardbench", names, f"{category_labels[name]}（{name}）")
+              for name, names in reward_weights["SUBSET_MAPPING"].items()]
 
     def metrics(mode, group, key):
         if group == "dev":
@@ -127,8 +141,8 @@ def domains(data, overall):
 
     fig, axes = plt.subplots(2, 1, figsize=(10.8, 7.0), layout="constrained")
     for axis, cols, title in zip(axes, (related, cross),
-                                  ("Training domains and related external tasks", "Cross-domain JudgeBench tasks")):
-        labels = [f"{label}\n(n={metrics('base', group, key)[0]})" for group, key, label in cols]
+                                  ("训练领域及相关外部任务", "JudgeBench 跨领域任务")):
+        labels = [f"{label}\n（{metrics('base', group, key)[0]} 对）" for group, key, label in cols]
         heatmap(axis, [[100*metrics(mode, group, key)[1] for group, key, _ in cols] for mode in MODES],
                 labels, title + " · CCA (%)")
     save(fig, "domains.png")
@@ -163,7 +177,7 @@ def behavior(data):
                         color="#152638" if key in ("AA", "invalid") else "white")
         left = [a+b for a,b in zip(left, values)]
     assert left == [270] * len(MODES)
-    ax.set(xlim=(0,270), xlabel="Answer pairs", title="JudgeBench Claude · what changed after swapping answers?")
+    ax.set(xlim=(0,270), xlabel="回答对数量", title="JudgeBench Claude 换序判断分布")
     ax.invert_yaxis()
     ax.legend(ncols=5, loc="upper center", bbox_to_anchor=(.5,-.19), frameon=False, fontsize=9)
     save(fig, "swap_behavior.png")
@@ -178,33 +192,34 @@ def mechanisms(data, overall):
     for value, y, mode in zip(x, rms, selected):
         axes[0].annotate(f"{LABELS[MODES.index(mode)]}  {y:.3f}", (value, y),
                          xytext=(0,9), textcoords="offset points", ha="center")
-    axes[0].set(xlim=(-.22,1.22), ylim=(0,1.32), ylabel="Final advantage RMS", title="Training advantage magnitude")
+    axes[0].set(xlim=(-.22,1.22), ylim=(0,1.32), ylabel="最终优势 RMS", title="训练优势的幅度")
     for i, label in enumerate(GROUP_LABELS):
         values = [100*overall[MODES.index(mode)][i][1] for mode in selected]
         axes[1].plot(x, values, "o--", label=label, linewidth=1.1)
-    axes[1].set(xlim=(-.1,1.1), ylim=(0,85), ylabel="CCA (%)", title="Fixed-checkpoint evaluation")
+    axes[1].set(xlim=(-.1,1.1), ylim=(0,85), ylabel="CCA (%)", title="统一使用第 125 步权重的评测结果")
     axes[1].legend(ncols=2, frameon=False, fontsize=9)
     for axis in axes:
         axis.set_xticks(x, ["0", f"{x[1]:.3f}", "1"])
-        axis.set_xlabel("Mean added local weight")
+        axis.set_xlabel("附加局部项的平均权重")
         axis.grid(axis="y", alpha=.22)
     save(fig, "local_weight.png")
 
     with (ROOT/"results/TRAJECTORY_METRICS.csv").open(newline="", encoding="utf-8-sig") as file:
         steps = list(csv.DictReader(file))
+    plot_training_trajectory(steps, selected)
     fig, axes = plt.subplots(1, 2, figsize=(11.0, 3.85), layout="constrained")
     for mode in selected:
         i = MODES.index(mode)
         rows = [r for r in steps if r["mode"] == mode and r["rolling16_reward"]]
         axes[0].plot([int(r["step"]) for r in rows], [float(r["rolling16_reward"]) for r in rows],
                      color=COLORS[i], label=LABELS[i], linewidth=2)
-    axes[0].set(title="On-policy training", xlabel="Update", ylabel="Base reward · trailing 16 updates")
+    axes[0].set(title="训练过程中的采样", xlabel="更新步数", ylabel="基础奖励（最近 16 步）")
     axes[0].legend(frameon=False, fontsize=9)
     for j, i in enumerate(MODES.index(mode) for mode in selected):
         axes[1].bar([k+(j-1)*.23 for k in range(3)], [100*value[1] for value in overall[i][1:]],
                     width=.22, color=COLORS[i], label=LABELS[i])
-    axes[1].set_xticks(range(3), GROUP_LABELS[1:])
-    axes[1].set(ylim=(0,100), ylabel="CCA (%)", title="External results · update 125")
+    axes[1].set_xticks(range(3), [label.replace("JudgeBench ", "JudgeBench\n") for label in GROUP_LABELS[1:]])
+    axes[1].set(ylim=(0,100), ylabel="CCA (%)", title="第 125 步的外部评测结果")
     save(fig, "training_vs_evaluation.png")
     summary = []
     for mode in ("global_only", "eis", "alc"):
@@ -221,28 +236,49 @@ def mechanisms(data, overall):
     return markdown_table(["方法", "平均基础奖励", "单次判断正确率", "双序均对", "一致率 · 全部槽"], summary)
 
 
+def plot_training_trajectory(steps, selected):
+    fig, axes = plt.subplots(3, 1, figsize=(10.8, 7.2), sharex=True, layout="constrained")
+    for axis, key, scale, label in zip(
+        axes,
+        ("rolling16_accuracy", "rolling16_disagreement", "rolling16_reward"),
+        (100, 100, 1),
+        ("采样正确率 (%)", "两序固定选同一位置 (%)", "平均基础奖励"),
+    ):
+        for mode in selected:
+            i = MODES.index(mode)
+            rows = [r for r in steps if r["mode"] == mode and r[key]]
+            axis.plot([int(r["step"]) for r in rows], [scale*float(r[key]) for r in rows],
+                      color=COLORS[i], label=LABELS[i], linewidth=1.7)
+        axis.set_ylabel(label)
+        axis.grid(alpha=.22)
+    axes[0].set_title("不同方法的训练采样轨迹", loc="left")
+    axes[0].legend(ncols=3, frameon=False)
+    axes[-1].set_xlabel("训练步数（最近 16 步滚动统计）")
+    save(fig, "TRAINING_TRAJECTORY.png")
+
+
 def pa_diagnostics(data):
     slots = data["training"]["pa_controlled"]["slot_counts"]
     fig, axes = plt.subplots(1, 2, figsize=(11.2, 4.55), layout="constrained", gridspec_kw={"width_ratios":[.85,1.25]})
     chart = axes[0]
     values = [slots["consistent_correct"], slots["consistent_wrong"]]
-    chart.barh(["Both correct", "Both wrong"], values, color=[OUTCOMES[0][2], OUTCOMES[1][2]])
+    chart.barh([OUTCOMES[0][1], OUTCOMES[1][1]], values, color=[OUTCOMES[0][2], OUTCOMES[1][2]])
     for i, v in enumerate(values):
         chart.text(v-65, i, f"{v:,} ({v/sum(values):.1%})", ha="right", va="center", color="white", fontsize=10)
-    chart.set(xlim=(0,3900), xlabel="AB/BA training slots", title="Slots receiving +1 consistency")
+    chart.set(xlim=(0,3900), xlabel="AB/BA 训练采样槽数", title="获得 +1 一致性奖励的采样槽")
     chart.invert_yaxis()
     chart = axes[1]
     transitions = data["pa_cca_transitions"]
     all_lost = [sum(transitions[group]["lost"].values()) for group in GROUPS[1:]]
     left = [0] * 3
-    for label, keys, color in (("Same position", ("AA","BB"), "#55468D"),
-                               ("Both wrong", ("BA",), OUTCOMES[1][2]), ("Invalid", ("invalid",), "#ABB5C0")):
+    for label, keys, color in (("固定选位", ("AA","BB"), "#55468D"),
+                               (OUTCOMES[1][1], ("BA",), OUTCOMES[1][2]), ("无效", ("invalid",), "#ABB5C0")):
         values = [sum(transitions[g]["lost"].get(k,0) for k in keys) for g in GROUPS[1:]]
         chart.barh(GROUP_LABELS[1:], values, color=color, left=left, label=label)
         left = [a+b for a,b in zip(left,values)]
     for j, (group, lost) in enumerate(zip(GROUPS[1:], all_lost)):
         chart.text(lost+3, j, f"−{lost} / +{transitions[group]['gained']}", va="center", fontsize=10)
-    chart.set(xlim=(0,max(all_lost)*1.28), xlabel="Pairs losing CCA · gains shown at right", title="Global-only → PA-NoGate")
+    chart.set(xlim=(0,max(all_lost)*1.28), xlabel="丢失的双对数（右侧标注新增数）", title="Global-only 到 PA-NoGate 的结果变化")
     chart.invert_yaxis()
     chart.legend(ncols=3, loc="upper center", bbox_to_anchor=(.5,-.21), frameon=False, fontsize=9)
     save(fig,"pa_consistency.png")
@@ -258,6 +294,7 @@ def replace_table(document, name, table):
 
 
 def main():
+    configure_chinese_font()
     data = json.loads((ROOT/"results/aggregate.json").read_bytes())
     table, overall = headline(data)
     domains(data, overall)
