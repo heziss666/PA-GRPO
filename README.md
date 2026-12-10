@@ -74,13 +74,13 @@ A_g=\frac{r_{pi}-\mu_g}{\sigma_g+\epsilon}
 
 **EIS。** 在 Global Advantage 上增加 Local Advantage，以强化弱排列中相对优秀的采样。例如，AB 七对一错、BA 一对七错时，Global 对所有正确采样赋予约 +1 的优势，而 EIS 将 BA 中唯一正确采样的优势提高至约 +3.646。这种额外加权可能有助于强化罕见的正确行为。
 
-**ALC。** 根据两个排列的标准化奖励均值差，自适应调整局部优势权重：
+**ALC。** EIS 对每道题固定加入 Local Advantage，但局部救援的必要性可能因题而异。如果两个排列的平均奖励相近，全局与局部奖励基准也较为接近，额外修正可能并无必要；如果均值相差较大，弱排列中的相对优秀采样可能被全局基准低估，因而需要更强的局部修正。基于这一假设，ALC 使用标准化奖励均值差作为局部权重：
 
 ```math
 \lambda=\min\left(1,\frac{|\mu_{\rm AB}-\mu_{\rm BA}|}{\sigma_g+\epsilon}\right)
 ```
 
-两序均值相同时，ALC 退化为 Global-only；标准化差距达到 1 时，ALC 等价于 EIS。与 EIS 和 Global-only 的对照分别用于检验自适应修正的效果和额外局部优势的必要性。
+分母使用全局标准差，使权重反映两序均值差相对于整题奖励波动的大小，并将权重限制在 [0, 1]。两序均值相同时退化为 Global-only，标准化差距达到 1 时等价于 EIS。例如，弱排列仅有少数正确采样时，ALC 试图有针对性地强化这些纠错行为。与 EIS 和 Global-only 的对照分别检验自适应修正能否改善固定局部增强，以及额外局部优势是否带来收益。
 
 **PA-NoGate。** 在基础奖励中加入同槽两序的一致性奖励。两侧选择同一底层回答时各加 1，选择不同回答时各减 1；任一侧无效则一致性项为 0。随后对总奖励计算 Global Advantage，以检验显式一致性奖励的作用。本项目使用受控 NoGate 变体，原论文的低方差门控留待单独验证。
 
@@ -97,7 +97,18 @@ flowchart LR
     Q["MATH / ReClor"] --> G["多候选生成"] --> V["正确性验证与复核"] --> M["长度、来源及格式匹配"] --> P["997 对 · AB / BA"]
 ```
 
-除了位置，回答长度、生成器风格和排版也可能成为 Judge 猜测标签的依据。为减少这类非语义捷径，训练数据控制正负回答的长度和可见格式，并通过同生成器匹配和跨生成器方向平衡减少来源偏差。
+除了位置，回答长度、生成器风格和排版也可能成为 Judge 猜测标签的依据。我们在同题且语义标签合格的候选中进行匹配，使正负回答尽可能只在正确性上存在差异。严格匹配阶段的设计如下：
+
+- **回答长度。** 使用统一的 Qwen2.5-7B-Instruct tokenizer 统计回答 token 数，同时控制绝对长度差和相对长度差。严格长度标准为绝对差不超过 50 tokens，且绝对差除以两侧较长回答的 token 数不超过 20%，避免相同的绝对差在短回答中造成更大的相对偏差。
+- **生成器风格。** 同源配对（QQ、LL）使正负例来自同一个生成器；跨源配对（QL、LQ）则控制两个方向的数量，使模型难以仅凭生成器身份猜测正负标签。MATH 以同源配对为主，ReClor 同时保留了大量跨源配对。
+- **回答格式。** 将可见结构表示为十项特征：非空行、段落、LaTeX 命令、display-math 闭合符、美元符号、项目列表行、编号列表行、标题行、代码围栏、每千字符标点数。对每项特征计算相对差异，再对十项取平均：
+
+```math
+d_j=\frac{|f_j^+-f_j^-|}{\max(f_j^+,f_j^-,1)},\qquad
+D_{\rm format}=\frac{1}{10}\sum_{j=1}^{10}d_j
+```
+
+严格格式标准为平均距离不超过 0.10、单项距离不超过 0.50，且两侧代码围栏的存在性相同。通过筛选原始候选而非改写回答，尽量避免为匹配格式引入新的语义错误。上述阈值来自严格匹配阶段的研究记录；最终 997 对的逐对格式统计未随公开包发布。
 
 | 来源 | 训练 | 开发 | 独立终评预留 | QQ / LL / QL / LQ |
 | --- | ---: | ---: | ---: | ---: |
@@ -105,7 +116,9 @@ flowchart LR
 | ReClor | 744 | 142 | 120 | 217 / 216 / 156 / 155 |
 | 合计 | 997 | 253 | 240 | 342 / 342 / 157 / 156 |
 
-Q、L 分别表示 Qwen、Llama，正例来源在前。正负回答的绝对长度差平均为 14.55 tokens，中位数为 12，最大为 50。跨生成器方向的平衡主要来自 ReClor。标签经过机器验证和研究级 AI 复核，正式人工签署待完成；数据权限保持 `HOLD_FOR_HUMAN_REVIEW`。240 道预留题已生成候选，终评结果待补充。
+Q、L 分别表示 Qwen、Llama，正例来源在前。最终 997 对的绝对长度差平均为 **14.55 tokens**，中位数 **12**，最大 **50**；684 对为同源配对，跨源两个方向分别为 157 和 156 对。MATH 仅有两对跨源样本，因此整体跨源平衡主要由 ReClor 提供。该策略控制了可观测的非语义因素，但隐含措辞及推理组织风格仍可能不同；匹配策略的独立收益有待消融验证。
+
+标签经过机器验证和研究级 AI 复核，正式人工签署待完成；数据权限保持 `HOLD_FOR_HUMAN_REVIEW`。240 道预留题已生成候选，终评结果待补充。
 
 ### 3.2 训练与评测协议
 
@@ -135,6 +148,11 @@ Q、L 分别表示 Qwen、Llama，正例来源在前。正负回答的绝对长�
 
 ### 4.1 整体表现
 
+![六个模型在四个整体评测组上的 CCA 与一致率横向柱状对比](research/five_arm_judge/figures/overall_bars.svg)
+
+<details>
+<summary>查看精确 CCA 数值</summary>
+
 <!-- BEGIN CCA TABLE -->
 
 |CCA|开发集 (253)|JudgeBench GPT (350)|JudgeBench Claude (270)|RewardBench (2985)|
@@ -148,54 +166,39 @@ Q、L 分别表示 Qwen、Llama，正例来源在前。正负回答的绝对长�
 
 <!-- END CCA TABLE -->
 
-![四组 CCA 与底层回答一致率](research/five_arm_judge/figures/overview.png)
+</details>
 
-Global-only 在四个整体组的 CCA 和一致率均优于 Vanilla，三个外部组 CCA 分别提高 9.14、9.63、4.72 pp。ALC 在四组中均改善了 EIS，但仍低于 Global-only；PA-NoGate 在开发集略有优势，外部成绩则低于 Global-only。值得注意的是，Claude 整组的冻结基座仍优于全部训练方法。下面按领域拆分这一结果。
+Global-only 在四个整体组的 CCA 和一致率均优于 Vanilla，三个外部组 CCA 分别提高 9.14、9.63、4.72 pp。ALC 在四组中均改善了 EIS，但仍低于 Global-only；PA-NoGate 在开发集略有优势，外部成绩则低于 Global-only。值得注意的是，Claude 整组的冻结基座 CCA 仍高于全部训练方法。由于训练样本来自 MATH 和 ReClor，而外部基准还包含知识、编程、对话及安全任务，整体成绩混合了训练相关能力的迁移与跨领域泛化。我们进一步按任务领域拆分结果，判断整体升降来自哪些任务，而不是仅凭平均分推断训练是否有效。
 
 ### 4.2 内部开发集与外部相关领域
 
-表中为 **CCA / 一致率（%）**。
+内部开发集与训练集来自相同的 MATH、ReClor 数据源，用于观察模型在相近任务分布上的表现；JudgeBench 的 Math 和 Reasoning 与训练领域相关，但并非同分布。JudgeBench GPT、Claude 分别使用对应生成器产生的回答对，而内部数据使用 Qwen、Llama，问题来源、候选回答及正负例构造方式也不同。这样的划分有助于区分域内适应与相关领域的迁移能力。
 
-| 方法 | Dev MATH (111) | Dev ReClor (142) | GPT Math (56) | Claude Math (34) |
-| --- | ---: | ---: | ---: | ---: |
-| Base | 67.57 / 71.17 | 28.87 / 42.25 | 42.86 / 51.79 | 29.41 / 50.00 |
-| Vanilla | 66.67 / 76.58 | 47.18 / 62.68 | 55.36 / 66.07 | 38.24 / 58.82 |
-| Global-only | 70.27 / 75.68 | 50.00 / 69.01 | 57.14 / 64.29 | 47.06 / 73.53 |
-| EIS | 67.57 / 72.97 | 22.54 / 31.69 | 46.43 / 55.36 | 35.29 / 50.00 |
-| ALC | 64.86 / 70.27 | 52.82 / 72.54 | 50.00 / 60.71 | 47.06 / 70.59 |
-| PA-NoGate | 68.47 / 73.87 | 52.82 / 71.13 | 46.43 / 58.93 | 47.06 / 70.59 |
+#### 数学
 
-**数学。** 内部 MATH 与 LiveBench Math 均涉及数学推理，但基座平均准确率分别为 81.53%（内部）、66.96%（GPT）和 54.41%（Claude）。内部回答对对当前 Judge 相对容易，训练的边际收益可能较小。外部数学组则在五种训练方法下均取得 CCA 提升，其中 Global-only 分别提升 14.28 和 17.65 pp。
+![内部 MATH 与外部 GPT、Claude Math 的 CCA 和一致率](research/five_arm_judge/figures/math_bars.svg)
+
+MATH 以竞赛数学题为主，涵盖代数、几何、数论等领域；JudgeBench 的 LiveBench Math 同样包含数学解题和计算推理，但题目来源、难度及回答中的错误类型并不完全相同。基座平均准确率分别为 81.53%（内部）、66.96%（GPT）和 54.41%（Claude）。内部回答对在当前 Judge 上的判断难度较低，可能使训练的边际收益相对有限。外部数学组则在五种训练方法下均取得 CCA 提升，其中 Global-only 分别提升 14.28 和 17.65 pp。
 
 这一结果与训练数据的匹配动机相符：减少非语义差异可能有利于学习可迁移的正确性判断方式。不过，实际 Judge 难度还受候选回答及错误类型影响，匹配策略本身的收益仍需独立消融。
 
-| 方法 | GPT Reasoning (98) | Claude Reasoning (51) |
-| --- | ---: | ---: |
-| Base | 19.39 / 34.69 | 43.14 / 56.86 |
-| Vanilla | 23.47 / 41.84 | 41.18 / 52.94 |
-| Global-only | 35.71 / 61.22 | 49.02 / 70.59 |
-| EIS | 22.45 / 37.76 | 35.29 / 45.10 |
-| ALC | 20.41 / 34.69 | 43.14 / 62.75 |
-| PA-NoGate | 23.47 / 38.78 | 43.14 / 60.78 |
+#### 逻辑推理
 
-**推理。** ReClor 侧重论证推理，LiveBench Reasoning 包含真假话、约束推理和空间推理等任务。Global-only 在 GPT Reasoning 上的平均准确率仅提高 3.06 pp，一致率却提高 26.53 pp；Claude Reasoning 的平均准确率下降 0.98 pp，一致率提高 13.73 pp，其中双错数由 7 增至 11。这说明换序稳定性和推理正确性需要分别评价。
+![内部 ReClor 与外部 GPT、Claude Reasoning 的 CCA 和一致率](research/five_arm_judge/figures/reasoning_bars.svg)
+
+ReClor 主要要求理解自然语言论证，识别隐含假设、推理漏洞或能够加强、削弱论证的选项；JudgeBench 的 LiveBench Reasoning 则包含 Web of Lies（真假话）、Zebra Puzzle（约束推理）和空间推理等任务。两者都需要逻辑判断，但推理结构与错误模式不同，因而外部 Reasoning 更适合检验跨任务形式的逻辑判断迁移。Global-only 在 GPT Reasoning 上的平均准确率仅提高 3.06 pp，一致率却提高 26.53 pp；Claude Reasoning 的平均准确率下降 0.98 pp，一致率提高 13.73 pp，其中双错数由 7 增至 11。这说明换序稳定性和推理正确性需要分别评价。
 
 ALC 在内部 ReClor 的 CCA 和一致率略高于 Global-only，但在两个外部 Reasoning 组均落后。这为后续分析训练分布适应与泛化之间的关系提供了线索。
 
 ### 4.3 跨领域泛化
 
-![内部及外部各领域 CCA](research/five_arm_judge/figures/domains.png)
+知识问答与代码评估并非本项目的直接训练任务。与数学和推理相比，这些领域更依赖事实知识或程序行为的判断，用于检验后训练是否改善了通用 Judge 的换序鲁棒性。
 
-知识问答与代码评估并非本项目的直接训练任务。以下为 Base 与 Global-only 的 CCA / 一致率（%）：
-
-| 子集 | 样本量 | Base | Global-only |
-| --- | ---: | ---: | ---: |
-| GPT Knowledge | 154 | 26.62 / 42.21 | 29.22 / 45.45 |
-| Claude Knowledge | 154 | 30.52 / 44.81 | 25.97 / 39.61 |
-| GPT Coding | 42 | 23.81 / 33.33 | 38.10 / 54.76 |
-| Claude Coding | 31 | 25.81 / 38.71 | 6.45 / 19.35 |
+![JudgeBench 知识与代码任务的 CCA 和一致率](research/five_arm_judge/figures/cross_domain_bars.svg)
 
 Claude 整组的下降主要来自知识和编程任务，而数学与推理的双对数仍高于基座。GPT Coding 在五种训练方法下均有所改善，Claude Coding 的 CCA 却均降至 3.23%–6.45%。两个生成器组的题目构成、回答风格和错误分布不同，且编程样本较少，目前难以将差异归因于单一因素。
+
+![RewardBench 四类任务的 CCA 与一致率](research/five_arm_judge/figures/rewardbench_bars.svg)
 
 RewardBench 进一步覆盖对话、困难对话、安全与推理。Global-only 在四类的 CCA 均有所提高（分别由 79.05%、48.25%、75.41%、47.31% 提高至 91.34%、53.29%、78.92%、71.21%）。其中 Reasoning 混合数学和代码；部分对话与安全标签涉及偏好和安全标准，与本项目的正确性提示词存在目标差异，成绩用于统一双序协议下的对照，官方排行榜采用不同口径。
 
@@ -318,6 +321,7 @@ A_{\rm Reverse}=A_g+(1-\lambda)A_\ell
 ```bash
 python -m pip install matplotlib==3.11.2
 python research/five_arm_judge/analysis/render_readme.py
+node research/five_arm_judge/analysis/render_comparison_bars.mjs
 python research/five_arm_judge/analysis/render_results.py
 ```
 
