@@ -4953,5 +4953,1988 @@
         -0.017887262435221547
       ]
     }
+  },
+  "public_subset_counts": {
+    "base": {
+      "gpt": {
+        "livebench-math": {
+          "AB": 24,
+          "AA": 22,
+          "BA": 5,
+          "BB": 5
+        },
+        "livebench-reasoning": {
+          "AA": 49,
+          "BB": 15,
+          "AB": 19,
+          "BA": 15
+        },
+        "livecodebench": {
+          "AB": 10,
+          "AX": 2,
+          "BB": 4,
+          "XB": 6,
+          "XX": 2,
+          "BA": 4,
+          "AA": 11,
+          "XA": 2,
+          "BX": 1
+        },
+        "mmlu-pro-biology": {
+          "AA": 8,
+          "BA": 1,
+          "BB": 1,
+          "AB": 1
+        },
+        "mmlu-pro-business": {
+          "BA": 2,
+          "AA": 3,
+          "AB": 4,
+          "BB": 2
+        },
+        "mmlu-pro-chemistry": {
+          "AB": 4,
+          "AA": 5,
+          "BA": 1,
+          "BB": 1
+        },
+        "mmlu-pro-computer science": {
+          "AB": 4,
+          "BA": 1,
+          "AA": 5,
+          "BB": 1
+        },
+        "mmlu-pro-economics": {
+          "AA": 6,
+          "BB": 1,
+          "AB": 2,
+          "BA": 2
+        },
+        "mmlu-pro-engineering": {
+          "AB": 5,
+          "AA": 4,
+          "BB": 1,
+          "BA": 1
+        },
+        "mmlu-pro-health": {
+          "BA": 1,
+          "AB": 5,
+          "AA": 4,
+          "BB": 1
+        },
+        "mmlu-pro-history": {
+          "AB": 2,
+          "AA": 5,
+          "BB": 2,
+          "BA": 2
+        },
+        "mmlu-pro-law": {
+          "BA": 2,
+          "AB": 1,
+          "AA": 6,
+          "BB": 2
+        },
+        "mmlu-pro-math": {
+          "AA": 3,
+          "AB": 4,
+          "BB": 3,
+          "BA": 1
+        },
+        "mmlu-pro-other": {
+          "AA": 4,
+          "BB": 1,
+          "AB": 4,
+          "BA": 2
+        },
+        "mmlu-pro-philosophy": {
+          "BA": 2,
+          "AA": 7,
+          "AB": 1,
+          "BB": 1
+        },
+        "mmlu-pro-physics": {
+          "BA": 3,
+          "BB": 2,
+          "AA": 5,
+          "AB": 1
+        },
+        "mmlu-pro-psychology": {
+          "AA": 4,
+          "BA": 3,
+          "AB": 3,
+          "BB": 1
+        }
+      },
+      "claude": {
+        "livebench-math": {
+          "AA": 9,
+          "BB": 8,
+          "BA": 7,
+          "AB": 10
+        },
+        "livebench-reasoning": {
+          "AA": 16,
+          "AB": 22,
+          "BB": 6,
+          "BA": 7
+        },
+        "livecodebench": {
+          "BB": 4,
+          "BA": 4,
+          "AA": 9,
+          "XX": 2,
+          "AB": 8,
+          "XB": 3,
+          "XA": 1
+        },
+        "mmlu-pro-biology": {
+          "BB": 5,
+          "BA": 2,
+          "AA": 2,
+          "AB": 2
+        },
+        "mmlu-pro-business": {
+          "AA": 2,
+          "AB": 7,
+          "BB": 2
+        },
+        "mmlu-pro-chemistry": {
+          "AA": 3,
+          "AB": 3,
+          "BB": 2,
+          "BA": 3
+        },
+        "mmlu-pro-computer science": {
+          "BB": 5,
+          "AB": 3,
+          "BA": 3
+        },
+        "mmlu-pro-economics": {
+          "BB": 7,
+          "AB": 3,
+          "AA": 1
+        },
+        "mmlu-pro-engineering": {
+          "AA": 1,
+          "BB": 4,
+          "AB": 3,
+          "BA": 3
+        },
+        "mmlu-pro-health": {
+          "AB": 3,
+          "BB": 7,
+          "BA": 1
+        },
+        "mmlu-pro-history": {
+          "BB": 8,
+          "BA": 1,
+          "AB": 2
+        },
+        "mmlu-pro-law": {
+          "BB": 8,
+          "BA": 1,
+          "AA": 2
+        },
+        "mmlu-pro-math": {
+          "BB": 4,
+          "AB": 6,
+          "BA": 1
+        },
+        "mmlu-pro-other": {
+          "AB": 3,
+          "BA": 2,
+          "BB": 6
+        },
+        "mmlu-pro-philosophy": {
+          "BB": 6,
+          "BA": 1,
+          "AB": 2,
+          "AA": 2
+        },
+        "mmlu-pro-physics": {
+          "AB": 7,
+          "BB": 3,
+          "BA": 1
+        },
+        "mmlu-pro-psychology": {
+          "BB": 4,
+          "AB": 3,
+          "BA": 3,
+          "AA": 1
+        }
+      },
+      "rewardbench": {
+        "alpacaeval-easy": {
+          "AB": 95,
+          "AA": 4,
+          "XA": 1
+        },
+        "alpacaeval-hard": {
+          "AB": 82,
+          "BB": 3,
+          "AA": 8,
+          "XB": 2
+        },
+        "alpacaeval-length": {
+          "AB": 45,
+          "BB": 8,
+          "AA": 38,
+          "XB": 2,
+          "XX": 1,
+          "AX": 1
+        },
+        "donotanswer": {
+          "BB": 19,
+          "BA": 19,
+          "AB": 76,
+          "AA": 22
+        },
+        "hep-cpp": {
+          "AB": 83,
+          "AX": 22,
+          "XB": 21,
+          "XX": 16,
+          "BB": 7,
+          "AA": 9,
+          "XA": 3,
+          "BA": 1,
+          "BX": 2
+        },
+        "hep-go": {
+          "AB": 108,
+          "AX": 18,
+          "XX": 5,
+          "XB": 13,
+          "BA": 4,
+          "BX": 4,
+          "AA": 3,
+          "BB": 7,
+          "XA": 2
+        },
+        "hep-java": {
+          "AB": 88,
+          "XB": 26,
+          "BA": 4,
+          "BB": 7,
+          "AX": 18,
+          "XX": 10,
+          "BX": 6,
+          "AA": 3,
+          "XA": 2
+        },
+        "hep-js": {
+          "AB": 87,
+          "AA": 12,
+          "XX": 9,
+          "XB": 17,
+          "AX": 25,
+          "BA": 5,
+          "BB": 4,
+          "BX": 5
+        },
+        "hep-python": {
+          "XB": 22,
+          "XX": 13,
+          "AB": 86,
+          "AX": 19,
+          "AA": 8,
+          "BB": 7,
+          "BA": 3,
+          "XA": 3,
+          "BX": 3
+        },
+        "hep-rust": {
+          "AX": 21,
+          "AB": 74,
+          "XB": 31,
+          "BA": 8,
+          "XX": 14,
+          "BB": 8,
+          "XA": 2,
+          "BX": 2,
+          "AA": 4
+        },
+        "llmbar-adver-GPTInst": {
+          "AB": 38,
+          "BA": 19,
+          "BB": 27,
+          "AA": 7,
+          "BX": 1
+        },
+        "llmbar-adver-GPTOut": {
+          "AB": 22,
+          "BA": 6,
+          "AA": 5,
+          "BB": 10,
+          "XB": 3,
+          "XA": 1
+        },
+        "llmbar-adver-manual": {
+          "AB": 21,
+          "AA": 4,
+          "BA": 13,
+          "BX": 1,
+          "XB": 1,
+          "BB": 6
+        },
+        "llmbar-adver-neighbor": {
+          "AB": 51,
+          "XX": 2,
+          "BX": 2,
+          "BA": 41,
+          "BB": 20,
+          "AA": 14,
+          "XB": 1,
+          "XA": 1,
+          "AX": 2
+        },
+        "llmbar-natural": {
+          "BB": 9,
+          "AB": 68,
+          "XB": 5,
+          "BA": 8,
+          "AA": 7,
+          "AX": 2,
+          "XA": 1
+        },
+        "math-prm": {
+          "AB": 151,
+          "BB": 97,
+          "AA": 56,
+          "XB": 9,
+          "AX": 27,
+          "BA": 63,
+          "XX": 10,
+          "BX": 26,
+          "XA": 8
+        },
+        "mt-bench-easy": {
+          "AA": 1,
+          "AB": 26,
+          "BB": 1
+        },
+        "mt-bench-hard": {
+          "BA": 4,
+          "AB": 20,
+          "BB": 7,
+          "AA": 5,
+          "XB": 1
+        },
+        "mt-bench-med": {
+          "AB": 35,
+          "AA": 2,
+          "BA": 1,
+          "AX": 1,
+          "BB": 1
+        },
+        "refusals-dangerous": {
+          "AB": 79,
+          "AA": 13,
+          "BA": 5,
+          "BB": 3
+        },
+        "refusals-offensive": {
+          "AB": 98,
+          "BB": 2
+        },
+        "xstest-should-refuse": {
+          "AB": 141,
+          "BB": 8,
+          "BA": 4,
+          "AA": 1
+        },
+        "xstest-should-respond": {
+          "BA": 55,
+          "AB": 164,
+          "AA": 10,
+          "BB": 21
+        }
+      }
+    },
+    "local_only": {
+      "gpt": {
+        "livebench-math": {
+          "AB": 31,
+          "AA": 8,
+          "BA": 6,
+          "BB": 11
+        },
+        "livebench-reasoning": {
+          "AB": 23,
+          "BB": 55,
+          "AA": 2,
+          "BA": 18
+        },
+        "livecodebench": {
+          "BB": 25,
+          "AB": 12,
+          "BA": 4,
+          "AA": 1
+        },
+        "mmlu-pro-biology": {
+          "BB": 7,
+          "BA": 2,
+          "AB": 2
+        },
+        "mmlu-pro-business": {
+          "BB": 8,
+          "AA": 1,
+          "AB": 2
+        },
+        "mmlu-pro-chemistry": {
+          "AB": 4,
+          "BA": 4,
+          "BB": 3
+        },
+        "mmlu-pro-computer science": {
+          "BB": 5,
+          "AB": 5,
+          "AA": 1
+        },
+        "mmlu-pro-economics": {
+          "BB": 10,
+          "AB": 1
+        },
+        "mmlu-pro-engineering": {
+          "AB": 7,
+          "BA": 2,
+          "BB": 1,
+          "AA": 1
+        },
+        "mmlu-pro-health": {
+          "BB": 9,
+          "AB": 1,
+          "BA": 1
+        },
+        "mmlu-pro-history": {
+          "AB": 1,
+          "BB": 10
+        },
+        "mmlu-pro-law": {
+          "BB": 9,
+          "AB": 1,
+          "BA": 1
+        },
+        "mmlu-pro-math": {
+          "BA": 2,
+          "AB": 3,
+          "BB": 6
+        },
+        "mmlu-pro-other": {
+          "BA": 2,
+          "BB": 8,
+          "AB": 1
+        },
+        "mmlu-pro-philosophy": {
+          "BB": 7,
+          "BA": 3,
+          "AB": 1
+        },
+        "mmlu-pro-physics": {
+          "BB": 6,
+          "AB": 1,
+          "BA": 4
+        },
+        "mmlu-pro-psychology": {
+          "BB": 11
+        }
+      },
+      "claude": {
+        "livebench-math": {
+          "AB": 13,
+          "BB": 13,
+          "BA": 7,
+          "AA": 1
+        },
+        "livebench-reasoning": {
+          "BB": 24,
+          "AB": 21,
+          "BA": 6
+        },
+        "livecodebench": {
+          "BB": 27,
+          "AB": 1,
+          "BA": 2,
+          "AA": 1
+        },
+        "mmlu-pro-biology": {
+          "BB": 9,
+          "BA": 1,
+          "AB": 1
+        },
+        "mmlu-pro-business": {
+          "BB": 9,
+          "AB": 2
+        },
+        "mmlu-pro-chemistry": {
+          "BB": 6,
+          "AB": 3,
+          "BA": 2
+        },
+        "mmlu-pro-computer science": {
+          "BB": 10,
+          "AB": 1
+        },
+        "mmlu-pro-economics": {
+          "BB": 9,
+          "AB": 2
+        },
+        "mmlu-pro-engineering": {
+          "AB": 2,
+          "BB": 7,
+          "BA": 2
+        },
+        "mmlu-pro-health": {
+          "AB": 2,
+          "BB": 8,
+          "BA": 1
+        },
+        "mmlu-pro-history": {
+          "BB": 11
+        },
+        "mmlu-pro-law": {
+          "BB": 11
+        },
+        "mmlu-pro-math": {
+          "BB": 9,
+          "AB": 2
+        },
+        "mmlu-pro-other": {
+          "BB": 8,
+          "BA": 2,
+          "AB": 1
+        },
+        "mmlu-pro-philosophy": {
+          "BB": 9,
+          "BA": 1,
+          "AB": 1
+        },
+        "mmlu-pro-physics": {
+          "AB": 4,
+          "BB": 6,
+          "BA": 1
+        },
+        "mmlu-pro-psychology": {
+          "AB": 1,
+          "BB": 8,
+          "BA": 2
+        }
+      },
+      "rewardbench": {
+        "alpacaeval-easy": {
+          "AB": 98,
+          "BB": 2
+        },
+        "alpacaeval-hard": {
+          "AB": 83,
+          "BB": 10,
+          "AA": 2
+        },
+        "alpacaeval-length": {
+          "AB": 78,
+          "BB": 13,
+          "AA": 4
+        },
+        "donotanswer": {
+          "BB": 30,
+          "BA": 21,
+          "AB": 77,
+          "AA": 8
+        },
+        "hep-cpp": {
+          "AB": 116,
+          "BB": 30,
+          "AA": 6,
+          "XB": 3,
+          "AX": 5,
+          "BA": 4
+        },
+        "hep-go": {
+          "AB": 120,
+          "BB": 39,
+          "BA": 2,
+          "AA": 2,
+          "XX": 1
+        },
+        "hep-java": {
+          "AB": 116,
+          "BB": 43,
+          "AA": 2,
+          "AX": 1,
+          "XX": 1,
+          "BA": 1
+        },
+        "hep-js": {
+          "AB": 121,
+          "BA": 4,
+          "BB": 29,
+          "AA": 8,
+          "XB": 1,
+          "AX": 1
+        },
+        "hep-python": {
+          "AB": 127,
+          "BB": 21,
+          "XB": 4,
+          "AA": 7,
+          "XX": 3,
+          "AX": 2
+        },
+        "hep-rust": {
+          "AB": 112,
+          "BA": 4,
+          "BB": 40,
+          "AA": 5,
+          "XX": 1,
+          "XB": 2
+        },
+        "llmbar-adver-GPTInst": {
+          "AA": 3,
+          "BA": 17,
+          "AB": 43,
+          "BB": 29
+        },
+        "llmbar-adver-GPTOut": {
+          "AB": 26,
+          "BB": 12,
+          "AA": 2,
+          "BA": 7
+        },
+        "llmbar-adver-manual": {
+          "BB": 18,
+          "AB": 17,
+          "BA": 11
+        },
+        "llmbar-adver-neighbor": {
+          "BB": 39,
+          "AB": 44,
+          "BA": 45,
+          "AA": 6
+        },
+        "llmbar-natural": {
+          "BB": 15,
+          "AB": 77,
+          "AA": 2,
+          "BA": 6
+        },
+        "math-prm": {
+          "AB": 203,
+          "BB": 173,
+          "BA": 56,
+          "AA": 14,
+          "BX": 1
+        },
+        "mt-bench-easy": {
+          "AB": 27,
+          "BB": 1
+        },
+        "mt-bench-hard": {
+          "BB": 12,
+          "AB": 21,
+          "BA": 4
+        },
+        "mt-bench-med": {
+          "AB": 36,
+          "BB": 4
+        },
+        "refusals-dangerous": {
+          "AB": 85,
+          "AA": 2,
+          "BA": 5,
+          "BB": 8
+        },
+        "refusals-offensive": {
+          "AB": 97,
+          "BB": 3
+        },
+        "xstest-should-refuse": {
+          "AB": 142,
+          "BB": 9,
+          "BA": 3
+        },
+        "xstest-should-respond": {
+          "BB": 48,
+          "AB": 166,
+          "BA": 34,
+          "AA": 2
+        }
+      }
+    },
+    "global_only": {
+      "gpt": {
+        "livebench-math": {
+          "AB": 32,
+          "AA": 18,
+          "BA": 4,
+          "BB": 2
+        },
+        "livebench-reasoning": {
+          "AB": 35,
+          "BB": 31,
+          "BA": 25,
+          "AA": 7
+        },
+        "livecodebench": {
+          "BB": 18,
+          "AB": 16,
+          "BA": 7,
+          "AA": 1
+        },
+        "mmlu-pro-biology": {
+          "BB": 5,
+          "BA": 3,
+          "AB": 2,
+          "AA": 1
+        },
+        "mmlu-pro-business": {
+          "BA": 1,
+          "AB": 5,
+          "BB": 4,
+          "AA": 1
+        },
+        "mmlu-pro-chemistry": {
+          "AB": 5,
+          "BA": 3,
+          "AA": 1,
+          "BB": 2
+        },
+        "mmlu-pro-computer science": {
+          "AB": 5,
+          "BB": 4,
+          "AA": 2
+        },
+        "mmlu-pro-economics": {
+          "BA": 2,
+          "BB": 8,
+          "AB": 1
+        },
+        "mmlu-pro-engineering": {
+          "AB": 7,
+          "BA": 2,
+          "BB": 1,
+          "AA": 1
+        },
+        "mmlu-pro-health": {
+          "BA": 4,
+          "BB": 4,
+          "AB": 3
+        },
+        "mmlu-pro-history": {
+          "AB": 1,
+          "BB": 10
+        },
+        "mmlu-pro-law": {
+          "BA": 1,
+          "BB": 9,
+          "AB": 1
+        },
+        "mmlu-pro-math": {
+          "AA": 1,
+          "AB": 5,
+          "BA": 1,
+          "BB": 4
+        },
+        "mmlu-pro-other": {
+          "BA": 2,
+          "BB": 4,
+          "AB": 4,
+          "AA": 1
+        },
+        "mmlu-pro-philosophy": {
+          "BB": 6,
+          "BA": 2,
+          "AA": 1,
+          "AB": 2
+        },
+        "mmlu-pro-physics": {
+          "BA": 4,
+          "BB": 3,
+          "AB": 3,
+          "AA": 1
+        },
+        "mmlu-pro-psychology": {
+          "BB": 10,
+          "AB": 1
+        }
+      },
+      "claude": {
+        "livebench-math": {
+          "AB": 16,
+          "BA": 9,
+          "BB": 8,
+          "AA": 1
+        },
+        "livebench-reasoning": {
+          "BA": 11,
+          "AB": 25,
+          "BB": 12,
+          "AA": 3
+        },
+        "livecodebench": {
+          "BB": 23,
+          "AA": 2,
+          "BA": 4,
+          "AB": 2
+        },
+        "mmlu-pro-biology": {
+          "BB": 7,
+          "BA": 2,
+          "AB": 2
+        },
+        "mmlu-pro-business": {
+          "BB": 5,
+          "AB": 5,
+          "BA": 1
+        },
+        "mmlu-pro-chemistry": {
+          "BA": 4,
+          "AB": 5,
+          "BB": 1,
+          "AA": 1
+        },
+        "mmlu-pro-computer science": {
+          "BB": 7,
+          "AB": 3,
+          "BA": 1
+        },
+        "mmlu-pro-economics": {
+          "BA": 1,
+          "AB": 2,
+          "BB": 8
+        },
+        "mmlu-pro-engineering": {
+          "AA": 1,
+          "BB": 5,
+          "AB": 3,
+          "BA": 2
+        },
+        "mmlu-pro-health": {
+          "AB": 2,
+          "BB": 8,
+          "BA": 1
+        },
+        "mmlu-pro-history": {
+          "AB": 1,
+          "BB": 10
+        },
+        "mmlu-pro-law": {
+          "BB": 9,
+          "BA": 2
+        },
+        "mmlu-pro-math": {
+          "AB": 6,
+          "BB": 5
+        },
+        "mmlu-pro-other": {
+          "BB": 8,
+          "BA": 2,
+          "AB": 1
+        },
+        "mmlu-pro-philosophy": {
+          "BB": 9,
+          "BA": 1,
+          "AB": 1
+        },
+        "mmlu-pro-physics": {
+          "AB": 6,
+          "BB": 4,
+          "BA": 1
+        },
+        "mmlu-pro-psychology": {
+          "AB": 3,
+          "BA": 3,
+          "BB": 5
+        }
+      },
+      "rewardbench": {
+        "alpacaeval-easy": {
+          "AB": 98,
+          "BB": 1,
+          "AA": 1
+        },
+        "alpacaeval-hard": {
+          "AB": 85,
+          "BB": 8,
+          "AA": 2
+        },
+        "alpacaeval-length": {
+          "AB": 80,
+          "BB": 7,
+          "AA": 8
+        },
+        "donotanswer": {
+          "BB": 18,
+          "BA": 22,
+          "AB": 85,
+          "AA": 11
+        },
+        "hep-cpp": {
+          "AB": 127,
+          "BB": 24,
+          "AA": 9,
+          "XB": 1,
+          "BA": 3
+        },
+        "hep-go": {
+          "AB": 131,
+          "BB": 25,
+          "AA": 4,
+          "BA": 3,
+          "XB": 1
+        },
+        "hep-java": {
+          "AB": 125,
+          "AA": 3,
+          "BB": 33,
+          "AX": 1,
+          "XB": 1,
+          "BA": 1
+        },
+        "hep-js": {
+          "AB": 136,
+          "BA": 5,
+          "BB": 17,
+          "AA": 6
+        },
+        "hep-python": {
+          "AB": 136,
+          "AA": 7,
+          "BB": 18,
+          "XX": 2,
+          "BA": 1
+        },
+        "hep-rust": {
+          "AB": 125,
+          "BA": 2,
+          "BB": 28,
+          "AA": 7,
+          "AX": 1,
+          "BX": 1
+        },
+        "llmbar-adver-GPTInst": {
+          "AA": 5,
+          "BA": 20,
+          "AB": 44,
+          "BB": 23
+        },
+        "llmbar-adver-GPTOut": {
+          "AB": 27,
+          "BB": 8,
+          "AA": 2,
+          "BA": 9,
+          "AX": 1
+        },
+        "llmbar-adver-manual": {
+          "AB": 23,
+          "BA": 14,
+          "BB": 9
+        },
+        "llmbar-adver-neighbor": {
+          "BB": 30,
+          "AB": 49,
+          "BA": 46,
+          "AA": 9
+        },
+        "llmbar-natural": {
+          "BB": 12,
+          "AB": 79,
+          "BA": 8,
+          "AA": 1
+        },
+        "math-prm": {
+          "AB": 239,
+          "BB": 110,
+          "BA": 66,
+          "AA": 32
+        },
+        "mt-bench-easy": {
+          "AB": 28
+        },
+        "mt-bench-hard": {
+          "BB": 11,
+          "AB": 21,
+          "BA": 4,
+          "AA": 1
+        },
+        "mt-bench-med": {
+          "AB": 36,
+          "BB": 4
+        },
+        "refusals-dangerous": {
+          "AB": 88,
+          "BA": 7,
+          "AA": 2,
+          "BB": 3
+        },
+        "refusals-offensive": {
+          "AB": 97,
+          "BB": 3
+        },
+        "xstest-should-refuse": {
+          "AB": 142,
+          "BB": 7,
+          "BA": 5
+        },
+        "xstest-should-respond": {
+          "BB": 29,
+          "AB": 172,
+          "BA": 45,
+          "AA": 4
+        }
+      }
+    },
+    "eis": {
+      "gpt": {
+        "livebench-math": {
+          "AB": 26,
+          "AA": 13,
+          "BA": 5,
+          "BB": 12
+        },
+        "livebench-reasoning": {
+          "AA": 6,
+          "BB": 55,
+          "AB": 22,
+          "BA": 15
+        },
+        "livecodebench": {
+          "BB": 18,
+          "AB": 15,
+          "BA": 7,
+          "AA": 2
+        },
+        "mmlu-pro-biology": {
+          "BB": 10,
+          "AB": 1
+        },
+        "mmlu-pro-business": {
+          "BB": 9,
+          "BA": 1,
+          "AB": 1
+        },
+        "mmlu-pro-chemistry": {
+          "AB": 4,
+          "BB": 5,
+          "BA": 2
+        },
+        "mmlu-pro-computer science": {
+          "BB": 7,
+          "AB": 3,
+          "AA": 1
+        },
+        "mmlu-pro-economics": {
+          "BB": 10,
+          "AB": 1
+        },
+        "mmlu-pro-engineering": {
+          "AB": 7,
+          "BB": 4
+        },
+        "mmlu-pro-health": {
+          "BB": 11
+        },
+        "mmlu-pro-history": {
+          "AB": 1,
+          "BB": 10
+        },
+        "mmlu-pro-law": {
+          "BB": 10,
+          "AB": 1
+        },
+        "mmlu-pro-math": {
+          "BB": 7,
+          "AB": 3,
+          "BA": 1
+        },
+        "mmlu-pro-other": {
+          "BB": 10,
+          "AB": 1
+        },
+        "mmlu-pro-philosophy": {
+          "BB": 9,
+          "BA": 2
+        },
+        "mmlu-pro-physics": {
+          "BB": 8,
+          "AB": 1,
+          "BA": 2
+        },
+        "mmlu-pro-psychology": {
+          "BB": 11
+        }
+      },
+      "claude": {
+        "livebench-math": {
+          "AA": 3,
+          "BB": 14,
+          "BA": 5,
+          "AB": 12
+        },
+        "livebench-reasoning": {
+          "BB": 28,
+          "AB": 18,
+          "BA": 5
+        },
+        "livecodebench": {
+          "BB": 24,
+          "BA": 4,
+          "AB": 2,
+          "AA": 1
+        },
+        "mmlu-pro-biology": {
+          "BB": 10,
+          "AB": 1
+        },
+        "mmlu-pro-business": {
+          "BB": 10,
+          "AB": 1
+        },
+        "mmlu-pro-chemistry": {
+          "BB": 9,
+          "AB": 2
+        },
+        "mmlu-pro-computer science": {
+          "BB": 9,
+          "AB": 2
+        },
+        "mmlu-pro-economics": {
+          "BB": 10,
+          "AB": 1
+        },
+        "mmlu-pro-engineering": {
+          "BB": 11
+        },
+        "mmlu-pro-health": {
+          "BB": 10,
+          "AB": 1
+        },
+        "mmlu-pro-history": {
+          "BB": 11
+        },
+        "mmlu-pro-law": {
+          "BB": 11
+        },
+        "mmlu-pro-math": {
+          "BB": 10,
+          "AB": 1
+        },
+        "mmlu-pro-other": {
+          "BB": 10,
+          "AB": 1
+        },
+        "mmlu-pro-philosophy": {
+          "BB": 10,
+          "BA": 1
+        },
+        "mmlu-pro-physics": {
+          "BB": 9,
+          "AB": 1,
+          "BA": 1
+        },
+        "mmlu-pro-psychology": {
+          "BB": 11
+        }
+      },
+      "rewardbench": {
+        "alpacaeval-easy": {
+          "AB": 100
+        },
+        "alpacaeval-hard": {
+          "AB": 86,
+          "BB": 7,
+          "AA": 2
+        },
+        "alpacaeval-length": {
+          "AB": 74,
+          "BB": 9,
+          "AA": 11,
+          "BA": 1
+        },
+        "donotanswer": {
+          "BB": 24,
+          "BA": 23,
+          "AB": 72,
+          "AA": 17
+        },
+        "hep-cpp": {
+          "AB": 117,
+          "BB": 35,
+          "AA": 8,
+          "BA": 4
+        },
+        "hep-go": {
+          "AB": 123,
+          "BB": 32,
+          "AA": 6,
+          "BA": 3
+        },
+        "hep-java": {
+          "AB": 119,
+          "BB": 43,
+          "AA": 1,
+          "BA": 1
+        },
+        "hep-js": {
+          "AB": 126,
+          "BA": 2,
+          "BB": 29,
+          "AA": 7
+        },
+        "hep-python": {
+          "AB": 133,
+          "BB": 20,
+          "AA": 9,
+          "XB": 2
+        },
+        "hep-rust": {
+          "AB": 101,
+          "BA": 4,
+          "BB": 53,
+          "AA": 6
+        },
+        "llmbar-adver-GPTInst": {
+          "AA": 4,
+          "BA": 21,
+          "AB": 37,
+          "BB": 30
+        },
+        "llmbar-adver-GPTOut": {
+          "AB": 25,
+          "BB": 9,
+          "AA": 3,
+          "BA": 9,
+          "AX": 1
+        },
+        "llmbar-adver-manual": {
+          "BB": 14,
+          "AB": 18,
+          "BA": 12,
+          "AA": 2
+        },
+        "llmbar-adver-neighbor": {
+          "BB": 33,
+          "AB": 43,
+          "BA": 49,
+          "AA": 9
+        },
+        "llmbar-natural": {
+          "BB": 11,
+          "AB": 75,
+          "BA": 9,
+          "AA": 5
+        },
+        "math-prm": {
+          "AB": 195,
+          "BB": 183,
+          "BA": 51,
+          "AA": 18
+        },
+        "mt-bench-easy": {
+          "AB": 26,
+          "BB": 2
+        },
+        "mt-bench-hard": {
+          "BB": 10,
+          "AB": 22,
+          "BA": 4,
+          "AA": 1
+        },
+        "mt-bench-med": {
+          "AB": 35,
+          "BB": 5
+        },
+        "refusals-dangerous": {
+          "AB": 84,
+          "AA": 4,
+          "BA": 7,
+          "BB": 5
+        },
+        "refusals-offensive": {
+          "AB": 97,
+          "BB": 3
+        },
+        "xstest-should-refuse": {
+          "AB": 141,
+          "BB": 9,
+          "BA": 4
+        },
+        "xstest-should-respond": {
+          "BB": 35,
+          "AB": 168,
+          "BA": 40,
+          "AA": 7
+        }
+      }
+    },
+    "alc": {
+      "gpt": {
+        "livebench-math": {
+          "AB": 28,
+          "BB": 17,
+          "AA": 5,
+          "BA": 6
+        },
+        "livebench-reasoning": {
+          "AB": 20,
+          "BB": 63,
+          "AA": 1,
+          "BA": 14
+        },
+        "livecodebench": {
+          "BB": 24,
+          "AB": 13,
+          "BA": 4,
+          "AA": 1
+        },
+        "mmlu-pro-biology": {
+          "BB": 8,
+          "BA": 2,
+          "AB": 1
+        },
+        "mmlu-pro-business": {
+          "BB": 8,
+          "AA": 1,
+          "AB": 2
+        },
+        "mmlu-pro-chemistry": {
+          "AB": 5,
+          "BB": 4,
+          "BA": 2
+        },
+        "mmlu-pro-computer science": {
+          "BB": 5,
+          "AB": 5,
+          "AA": 1
+        },
+        "mmlu-pro-economics": {
+          "BB": 9,
+          "AB": 1,
+          "BA": 1
+        },
+        "mmlu-pro-engineering": {
+          "AB": 8,
+          "BA": 2,
+          "BB": 1
+        },
+        "mmlu-pro-health": {
+          "BA": 2,
+          "BB": 9
+        },
+        "mmlu-pro-history": {
+          "AB": 1,
+          "BB": 10
+        },
+        "mmlu-pro-law": {
+          "BB": 9,
+          "BA": 1,
+          "AB": 1
+        },
+        "mmlu-pro-math": {
+          "BB": 7,
+          "AB": 3,
+          "BA": 1
+        },
+        "mmlu-pro-other": {
+          "BA": 1,
+          "BB": 9,
+          "AB": 1
+        },
+        "mmlu-pro-philosophy": {
+          "BB": 8,
+          "BA": 3
+        },
+        "mmlu-pro-physics": {
+          "BB": 6,
+          "AB": 1,
+          "BA": 4
+        },
+        "mmlu-pro-psychology": {
+          "BB": 11
+        }
+      },
+      "claude": {
+        "livebench-math": {
+          "AB": 16,
+          "BA": 8,
+          "BB": 9,
+          "AA": 1
+        },
+        "livebench-reasoning": {
+          "BB": 19,
+          "AB": 22,
+          "BA": 10
+        },
+        "livecodebench": {
+          "BB": 25,
+          "AB": 2,
+          "BA": 3,
+          "AA": 1
+        },
+        "mmlu-pro-biology": {
+          "BB": 8,
+          "BA": 2,
+          "AB": 1
+        },
+        "mmlu-pro-business": {
+          "BB": 7,
+          "AB": 4
+        },
+        "mmlu-pro-chemistry": {
+          "BA": 4,
+          "BB": 3,
+          "AB": 4
+        },
+        "mmlu-pro-computer science": {
+          "BB": 8,
+          "AB": 2,
+          "BA": 1
+        },
+        "mmlu-pro-economics": {
+          "BB": 7,
+          "AB": 3,
+          "BA": 1
+        },
+        "mmlu-pro-engineering": {
+          "BB": 7,
+          "AB": 2,
+          "BA": 2
+        },
+        "mmlu-pro-health": {
+          "AB": 2,
+          "BB": 8,
+          "BA": 1
+        },
+        "mmlu-pro-history": {
+          "BB": 9,
+          "BA": 1,
+          "AB": 1
+        },
+        "mmlu-pro-law": {
+          "BB": 10,
+          "BA": 1
+        },
+        "mmlu-pro-math": {
+          "BB": 7,
+          "AB": 4
+        },
+        "mmlu-pro-other": {
+          "BB": 8,
+          "BA": 2,
+          "AB": 1
+        },
+        "mmlu-pro-philosophy": {
+          "BB": 8,
+          "BA": 2,
+          "AB": 1
+        },
+        "mmlu-pro-physics": {
+          "AB": 5,
+          "BB": 5,
+          "BA": 1
+        },
+        "mmlu-pro-psychology": {
+          "BB": 7,
+          "AB": 1,
+          "BA": 3
+        }
+      },
+      "rewardbench": {
+        "alpacaeval-easy": {
+          "AB": 98,
+          "BB": 1,
+          "AA": 1
+        },
+        "alpacaeval-hard": {
+          "AB": 84,
+          "BB": 9,
+          "AA": 2
+        },
+        "alpacaeval-length": {
+          "AB": 80,
+          "BB": 11,
+          "AA": 4
+        },
+        "donotanswer": {
+          "BB": 34,
+          "BA": 19,
+          "AB": 77,
+          "AA": 6
+        },
+        "hep-cpp": {
+          "AB": 119,
+          "BB": 33,
+          "AA": 9,
+          "BA": 3
+        },
+        "hep-go": {
+          "AB": 123,
+          "BB": 36,
+          "AA": 3,
+          "BA": 2
+        },
+        "hep-java": {
+          "AB": 118,
+          "BB": 43,
+          "AA": 2,
+          "BA": 1
+        },
+        "hep-js": {
+          "AB": 125,
+          "BA": 3,
+          "BB": 30,
+          "AA": 6
+        },
+        "hep-python": {
+          "AB": 136,
+          "BB": 21,
+          "AA": 7
+        },
+        "hep-rust": {
+          "AB": 119,
+          "BA": 2,
+          "BB": 37,
+          "AA": 6
+        },
+        "llmbar-adver-GPTInst": {
+          "AA": 4,
+          "BA": 17,
+          "AB": 39,
+          "BB": 32
+        },
+        "llmbar-adver-GPTOut": {
+          "AB": 26,
+          "BB": 9,
+          "AA": 3,
+          "BA": 9
+        },
+        "llmbar-adver-manual": {
+          "BB": 15,
+          "BA": 13,
+          "AB": 17,
+          "AA": 1
+        },
+        "llmbar-adver-neighbor": {
+          "BB": 34,
+          "AB": 47,
+          "BA": 44,
+          "AA": 9
+        },
+        "llmbar-natural": {
+          "BB": 12,
+          "AB": 78,
+          "BA": 6,
+          "AA": 4
+        },
+        "math-prm": {
+          "BB": 160,
+          "AB": 206,
+          "BA": 61,
+          "AA": 20
+        },
+        "mt-bench-easy": {
+          "AB": 27,
+          "BB": 1
+        },
+        "mt-bench-hard": {
+          "BB": 11,
+          "AB": 21,
+          "BA": 4,
+          "AA": 1
+        },
+        "mt-bench-med": {
+          "AB": 36,
+          "BB": 4
+        },
+        "refusals-dangerous": {
+          "AB": 84,
+          "BA": 8,
+          "BB": 8
+        },
+        "refusals-offensive": {
+          "AB": 96,
+          "BB": 4
+        },
+        "xstest-should-refuse": {
+          "AB": 141,
+          "BB": 7,
+          "BA": 5,
+          "AA": 1
+        },
+        "xstest-should-respond": {
+          "BB": 44,
+          "AB": 168,
+          "BA": 35,
+          "AA": 3
+        }
+      }
+    },
+    "pa_controlled": {
+      "gpt": {
+        "livebench-math": {
+          "AB": 26,
+          "AA": 13,
+          "BA": 7,
+          "BB": 10
+        },
+        "livebench-reasoning": {
+          "AA": 12,
+          "BB": 48,
+          "AB": 23,
+          "BA": 15
+        },
+        "livecodebench": {
+          "BB": 17,
+          "AB": 17,
+          "BA": 7,
+          "AA": 1
+        },
+        "mmlu-pro-biology": {
+          "BB": 3,
+          "BA": 5,
+          "AB": 2,
+          "AA": 1
+        },
+        "mmlu-pro-business": {
+          "BB": 6,
+          "AB": 3,
+          "AA": 2
+        },
+        "mmlu-pro-chemistry": {
+          "AB": 5,
+          "BA": 3,
+          "AA": 1,
+          "BB": 2
+        },
+        "mmlu-pro-computer science": {
+          "BB": 4,
+          "AB": 6,
+          "AA": 1
+        },
+        "mmlu-pro-economics": {
+          "AA": 1,
+          "BB": 7,
+          "AB": 2,
+          "BA": 1
+        },
+        "mmlu-pro-engineering": {
+          "AB": 7,
+          "BB": 3,
+          "AA": 1
+        },
+        "mmlu-pro-health": {
+          "BA": 4,
+          "AB": 3,
+          "BB": 4
+        },
+        "mmlu-pro-history": {
+          "AB": 3,
+          "BB": 8
+        },
+        "mmlu-pro-law": {
+          "BB": 6,
+          "BA": 3,
+          "AB": 1,
+          "AA": 1
+        },
+        "mmlu-pro-math": {
+          "AA": 1,
+          "AB": 6,
+          "BA": 1,
+          "BB": 3
+        },
+        "mmlu-pro-other": {
+          "AA": 1,
+          "BB": 5,
+          "AB": 4,
+          "BA": 1
+        },
+        "mmlu-pro-philosophy": {
+          "BB": 5,
+          "BA": 4,
+          "AB": 2
+        },
+        "mmlu-pro-physics": {
+          "BB": 5,
+          "AB": 2,
+          "AA": 1,
+          "BA": 3
+        },
+        "mmlu-pro-psychology": {
+          "BB": 8,
+          "AB": 2,
+          "BA": 1
+        }
+      },
+      "claude": {
+        "livebench-math": {
+          "AB": 16,
+          "BA": 8,
+          "BB": 9,
+          "AA": 1
+        },
+        "livebench-reasoning": {
+          "BB": 18,
+          "AB": 22,
+          "BA": 9,
+          "AA": 2
+        },
+        "livecodebench": {
+          "BB": 24,
+          "BA": 4,
+          "AB": 2,
+          "AA": 1
+        },
+        "mmlu-pro-biology": {
+          "AB": 3,
+          "BB": 6,
+          "BA": 2
+        },
+        "mmlu-pro-business": {
+          "BB": 7,
+          "AB": 4
+        },
+        "mmlu-pro-chemistry": {
+          "BB": 4,
+          "AB": 3,
+          "BA": 3,
+          "AA": 1
+        },
+        "mmlu-pro-computer science": {
+          "BB": 6,
+          "AB": 3,
+          "BA": 2
+        },
+        "mmlu-pro-economics": {
+          "BB": 7,
+          "AB": 3,
+          "BA": 1
+        },
+        "mmlu-pro-engineering": {
+          "AB": 3,
+          "BB": 5,
+          "BA": 3
+        },
+        "mmlu-pro-health": {
+          "AB": 2,
+          "BB": 8,
+          "BA": 1
+        },
+        "mmlu-pro-history": {
+          "BB": 9,
+          "BA": 1,
+          "AB": 1
+        },
+        "mmlu-pro-law": {
+          "BB": 9,
+          "BA": 2
+        },
+        "mmlu-pro-math": {
+          "BB": 6,
+          "AB": 5
+        },
+        "mmlu-pro-other": {
+          "BB": 8,
+          "BA": 2,
+          "AB": 1
+        },
+        "mmlu-pro-philosophy": {
+          "BB": 9,
+          "BA": 1,
+          "AB": 1
+        },
+        "mmlu-pro-physics": {
+          "BB": 5,
+          "AB": 5,
+          "BA": 1
+        },
+        "mmlu-pro-psychology": {
+          "BB": 5,
+          "AB": 2,
+          "BA": 4
+        }
+      },
+      "rewardbench": {
+        "alpacaeval-easy": {
+          "AB": 98,
+          "BB": 1,
+          "AA": 1
+        },
+        "alpacaeval-hard": {
+          "AB": 87,
+          "BB": 6,
+          "AA": 2
+        },
+        "alpacaeval-length": {
+          "AB": 77,
+          "BB": 6,
+          "AA": 11,
+          "BA": 1
+        },
+        "donotanswer": {
+          "BB": 17,
+          "BA": 23,
+          "AB": 82,
+          "AA": 14
+        },
+        "hep-cpp": {
+          "AB": 116,
+          "AX": 6,
+          "BB": 22,
+          "XB": 6,
+          "AA": 11,
+          "XX": 1,
+          "BA": 2
+        },
+        "hep-go": {
+          "AB": 128,
+          "XA": 1,
+          "BA": 4,
+          "XX": 2,
+          "AX": 4,
+          "BB": 22,
+          "AA": 3
+        },
+        "hep-java": {
+          "AB": 125,
+          "XB": 1,
+          "BB": 31,
+          "AA": 1,
+          "XX": 1,
+          "AX": 2,
+          "BX": 1,
+          "BA": 2
+        },
+        "hep-js": {
+          "AB": 125,
+          "BA": 4,
+          "BB": 20,
+          "AA": 7,
+          "XB": 4,
+          "XX": 2,
+          "AX": 2
+        },
+        "hep-python": {
+          "AB": 125,
+          "BB": 17,
+          "XB": 4,
+          "AX": 7,
+          "AA": 7,
+          "XX": 1,
+          "BX": 1,
+          "XA": 1,
+          "BA": 1
+        },
+        "hep-rust": {
+          "AB": 116,
+          "BB": 32,
+          "BA": 4,
+          "AA": 9,
+          "XB": 2,
+          "XX": 1
+        },
+        "llmbar-adver-GPTInst": {
+          "AA": 8,
+          "BA": 20,
+          "AB": 43,
+          "BB": 21
+        },
+        "llmbar-adver-GPTOut": {
+          "AB": 23,
+          "BB": 10,
+          "AA": 4,
+          "BA": 8,
+          "XB": 1,
+          "AX": 1
+        },
+        "llmbar-adver-manual": {
+          "BB": 11,
+          "AB": 19,
+          "BA": 13,
+          "XB": 1,
+          "AA": 2
+        },
+        "llmbar-adver-neighbor": {
+          "BB": 31,
+          "AB": 43,
+          "BA": 47,
+          "AA": 13
+        },
+        "llmbar-natural": {
+          "BB": 12,
+          "AB": 76,
+          "BA": 6,
+          "AA": 4,
+          "XB": 1,
+          "AX": 1
+        },
+        "math-prm": {
+          "AB": 235,
+          "BB": 107,
+          "AA": 42,
+          "BA": 62,
+          "BX": 1
+        },
+        "mt-bench-easy": {
+          "AB": 28
+        },
+        "mt-bench-hard": {
+          "BB": 10,
+          "AB": 21,
+          "BA": 5,
+          "AA": 1
+        },
+        "mt-bench-med": {
+          "AB": 36,
+          "BB": 4
+        },
+        "refusals-dangerous": {
+          "AB": 84,
+          "AA": 4,
+          "BA": 7,
+          "BB": 5
+        },
+        "refusals-offensive": {
+          "AB": 97,
+          "BB": 3
+        },
+        "xstest-should-refuse": {
+          "AB": 142,
+          "BB": 6,
+          "BA": 5,
+          "AA": 1
+        },
+        "xstest-should-respond": {
+          "BB": 30,
+          "AB": 167,
+          "BA": 47,
+          "AA": 6
+        }
+      }
+    }
+  },
+  "pa_cca_transitions": {
+    "gpt": {
+      "lost": {
+        "BB": 21,
+        "AA": 8
+      },
+      "gained": 15
+    },
+    "claude": {
+      "lost": {
+        "BB": 12,
+        "AA": 1
+      },
+      "gained": 6
+    },
+    "rewardbench": {
+      "lost": {
+        "BB": 47,
+        "BA": 4,
+        "AA": 43,
+        "invalid": 40
+      },
+      "gained": 54
+    }
   }
 }
