@@ -285,9 +285,21 @@ Global-only、ALC、EIS 分别取 w=0、λ、1。W 衡量采样相对于本排�
 - **本实验中的局部修正主要改变采样权重。** 在仅含正确与错误两档奖励的混合组中，Global Advantage 已经为正确采样赋予正优势、错误采样赋予负优势。额外的 Local Advantage 会进一步放大排列内的相对差异，例如强化弱排列中少数正确采样，同时也提高整体更新信号的幅度。EIS 的最终 RMS 比 Global-only 高 35.4%。
 - **额外局部优势可能削弱跨排列分组的纠偏作用。** Global Advantage 相比普通 GRPO 的核心改进，是保留了由回答位置变化产生的排列间奖励差异。EIS 额外放大排列内成分 W，而排列间成分 B 保持不变，因此在相同采样下，B 在最终 Advantage 中的相对占比下降。结合 Global-only、ALC、EIS 的额外局部权重依次增大、固定位置选择率依次升高的现象，我们推测过强的局部修正可能削弱跨排列分组带来的纠偏收益。这里讨论的是 Advantage 的成分占比，而非实际策略梯度的占比。
 
-### 5.3 训练奖励与外部泛化
+### 5.3 训练表现与外部泛化
 
-![训练奖励与末步外部 CCA](research/five_arm_judge/figures/training_vs_evaluation.png)
+![三种方法的累计训练奖励、准确率和一致率](research/five_arm_judge/figures/training_summary_bars.svg)
+
+- **额外 Local Advantage 改善了训练期表现。** ALC 的平均奖励、准确率和一致率均最高，EIS 次之，Global-only 最低。这说明局部修正能够改善训练采样中的正确性与换序稳定性。
+
+![训练采样与最终评测的 CCA、固定位置选择率对比](research/five_arm_judge/figures/training_evaluation_comparison.svg)
+
+- **训练与最终评测的排序发生反转。** ALC 和 EIS 在训练中的双对率更高、固定位置选择率更低，但在内部开发集和三个外部组中，Global-only 的 CCA 均更高、固定位置选择率均更低。
+- **一种可能的解释是过度适应训练分布。** 结合第 5.2 节的优势分解，额外 Local Advantage 增强了排列内奖励差异，可能使模型更偏重训练样本中的局部优化，而削弱跨排列分组的纠偏收益。这与训练表现改善、外部泛化下降的现象相符。
+
+训练指标来自 125 步 on-policy 累计随机采样，评测指标来自最终模型的 greedy 判断；两阶段的固定位置选择率均以双序有效对为分母。
+
+<details>
+<summary>查看训练指标原始统计</summary>
 
 <!-- BEGIN TRAINING TABLE -->
 
@@ -299,10 +311,7 @@ Global-only、ALC、EIS 分别取 w=0、λ、1。W 衡量采样相对于本排�
 
 <!-- END TRAINING TABLE -->
 
-- **额外局部优势提高了训练期表现。** EIS 和 ALC 的平均基础奖励、单次判断准确率及采样一致率均高于 Global-only，说明局部修正可以帮助模型在训练采样中获得更高的奖励。
-- **训练收益没有充分迁移到外部任务。** 最终模型的外部 CCA 反而更低，且 ALC 在内部 ReClor 上的优势也未迁移至外部 Reasoning。上述现象符合过度适应训练分布的解释。
-
-训练统计来自整个 on-policy 过程中的随机采样，外部成绩来自第 125 步模型的 greedy 评测。
+</details>
 
 ### 5.4 PA-NoGate 的一致性奖励
 
@@ -380,6 +389,7 @@ python -m pip install matplotlib==3.11.2
 python research/five_arm_judge/analysis/render_readme.py
 node research/five_arm_judge/analysis/render_comparison_bars.mjs
 node research/five_arm_judge/analysis/render_position_bias.mjs
+node research/five_arm_judge/analysis/render_training_comparison.mjs
 python research/five_arm_judge/analysis/render_results.py
 ```
 
