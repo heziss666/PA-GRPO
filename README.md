@@ -212,7 +212,7 @@ ReClor 主要考察自然语言论证中的假设、推理漏洞及论证关系�
 
 ![JudgeBench 知识与代码任务的 CCA 和一致率](research/five_arm_judge/figures/cross_domain_bars.svg)
 
-- **相关领域的收益可能被跨领域退化抵消。** 以 Global-only 为例，Claude 组的 Math 和 Reasoning 比基座共增加 9 个双对，但 Knowledge 和 Coding 共减少 13 个，导致整组 CCA 下降。训练中学到的数学与逻辑判断能力在相关任务上获得收益，而涉及其他知识和程序行为的判断时，原有能力可能受到影响。
+- **跨领域任务的表现有升有降。** 五种训练方法在知识问答和编程任务上的收益并不稳定。例如，Global-only 在 GPT Knowledge 和 Coding 上的 CCA 均高于基座，而在 Claude 的对应任务上均低于基座。
 - **同一任务领域也会因回答分布不同而出现相反的结果。** 五种训练方法在 GPT Coding 上的 CCA 均有提升，而在 Claude Coding 上均由基座的 25.81% 降至 3.23%–6.45%。[JudgeBench 原论文 §4.4、图 4](https://arxiv.org/html/2410.12784v2#S4.SS4) 比较了两种生成器构建的数据集：GPT-4o Judge 在 GPT、Claude 回答对上的准确率分别为 56.6% 和 53.9%，Claude-3.5-Sonnet Judge 则为 64.3% 和 44.8%。原作者据此认为 Claude 生成的回答对整体更难区分。除了题目构成和回答风格的差异，正负回答的区分难度也可能是两组训练收益不同的原因。
 
 ![RewardBench 四类任务的 CCA 与一致率](research/five_arm_judge/figures/rewardbench_bars.svg)
