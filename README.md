@@ -168,49 +168,54 @@ Q、L 分别表示 Qwen、Llama，正例来源在前。最终 997 对的绝对�
 
 </details>
 
-Global-only 在四个整体组的 CCA 和一致率均优于 Vanilla，三个外部组 CCA 分别提高 9.14、9.63、4.72 pp。ALC 在四组中均改善了 EIS，但仍低于 Global-only；PA-NoGate 在开发集略有优势，外部成绩则低于 Global-only。值得注意的是，Claude 整组的冻结基座 CCA 仍高于全部训练方法。由于训练样本来自 MATH 和 ReClor，而外部基准还包含知识、编程、对话及安全任务，整体成绩同时反映训练相关能力的迁移与跨领域泛化。下面按任务领域分析各项收益和退化的来源。
+- **Global-only 的外部表现最稳定。** 相比 Vanilla，三个外部组的 CCA 分别提高 9.14、9.63、4.72 pp。
+- **额外 Local Advantage 的收益有限。** 四个整体组均呈 Global-only > ALC > EIS 的排序。
+- **训练收益具有领域差异。** PA-NoGate 在开发集领先，Claude 整组则以基座表现最好。
+
+训练数据仅来自 MATH 和 ReClor，因此下面分别考察相关领域的能力迁移和知识、编程、对话等跨领域泛化。
 
 ### 4.2 内部开发集与外部相关领域
 
-内部开发集与训练集来自相同的 MATH、ReClor 数据源，用于观察模型在相近任务分布上的表现；JudgeBench 的 Math 和 Reasoning 则用于检验相关领域的迁移能力。外部回答分别来自 GPT、Claude，内部回答来自 Qwen、Llama，两者在题目来源、回答风格和错误类型上存在分布差异。
+开发集与训练集同源，JudgeBench 的 Math、Reasoning 用于检验相关领域迁移。内外部样本分别来自 Qwen/Llama 和 GPT/Claude 生成的回答，题目来源、回答风格与错误类型均有差异。
 
 #### 数学
 
 ![内部 MATH 与外部 GPT、Claude Math 的 CCA 和一致率](research/five_arm_judge/figures/math_bars.svg)
 
-MATH 以竞赛数学题为主，涵盖代数、几何、数论等领域；JudgeBench 的 LiveBench Math 同样包含数学解题和计算推理，但题目来源、难度及回答中的错误类型并不完全相同。基座平均准确率分别为 81.53%（内部）、66.96%（GPT）和 54.41%（Claude）。内部回答对在当前 Judge 上的判断难度较低，可能使训练的边际收益相对有限。外部数学组则在五种训练方法下均取得 CCA 提升，其中 Global-only 分别提升 14.28 和 17.65 pp。
+MATH 以竞赛数学为主，LiveBench Math 同样涉及数学解题与计算推理，但题目来源和错误类型不同。
 
-外部数学任务的提升与训练数据的设计动机相符：通过控制长度、格式和生成器来源，引导模型关注回答中的语义正确性。我们将这种可迁移的判断能力视为外部数学收益的一种可能解释。
+- **内部数学收益较小。** 基座在内部 MATH 的平均准确率已达 81.53%，高于 GPT Math 的 66.96% 和 Claude Math 的 54.41%，相对容易的回答对可能限制训练的边际收益。
+- **外部数学迁移明显。** 五种方法在两个外部 Math 组的 CCA 均有提升，Global-only 分别提高 14.28、17.65 pp。这与数据匹配的设计动机相符：减少非语义捷径，促进正确性判断的迁移。
 
 #### 逻辑推理
 
 ![内部 ReClor 与外部 GPT、Claude Reasoning 的 CCA 和一致率](research/five_arm_judge/figures/reasoning_bars.svg)
 
-ReClor 主要要求理解自然语言论证，识别隐含假设、推理漏洞或能够加强、削弱论证的选项；JudgeBench 的 LiveBench Reasoning 则包含 Web of Lies（真假话）、Zebra Puzzle（约束推理）和空间推理等任务。两者都需要逻辑判断，但推理结构与错误模式不同，因而外部 Reasoning 更适合检验跨任务形式的逻辑判断迁移。Global-only 在 GPT Reasoning 上的平均准确率仅提高 3.06 pp，一致率却提高 26.53 pp；Claude Reasoning 的平均准确率下降 0.98 pp，一致率提高 13.73 pp，其中双错数由 7 增至 11。这说明换序稳定性和推理正确性需要分别评价。
+ReClor 侧重自然语言论证，LiveBench Reasoning 则包含真假话、约束推理和空间推理，适合检验跨任务形式的逻辑判断迁移。
 
-ALC 在内部 ReClor 的 CCA 和一致率略高于 Global-only，但在两个外部 Reasoning 组均落后。这为后续分析训练分布适应与泛化之间的关系提供了线索。
+- **换序稳定性的收益大于准确率。** Global-only 在 GPT / Claude Reasoning 的一致率分别提高 26.53、13.73 pp，而平均准确率仅变化 +3.06、−0.98 pp。
+- **ALC 的内部收益未充分迁移。** ALC 在开发集 ReClor 上优于 Global-only，却在两个外部 Reasoning 组落后。
 
 ### 4.3 跨领域泛化
 
-知识问答与代码评估并非本项目的直接训练任务。与数学和推理相比，这些领域更依赖事实知识或程序行为的判断，用于检验后训练是否改善了通用 Judge 的换序鲁棒性。
+知识、编程、对话和安全任务用于考察跨领域泛化。
 
 ![JudgeBench 知识与代码任务的 CCA 和一致率](research/five_arm_judge/figures/cross_domain_bars.svg)
 
-Claude 整组的下降主要来自知识和编程任务，而数学与推理的双对数仍高于基座。GPT Coding 在五种训练方法下均有所改善，Claude Coding 的 CCA 却均降至 3.23%–6.45%。两组编程样本分别为 42、31 对，题目构成、回答风格和错误类型存在差异。
+- **Claude 整组的退化主要来自知识和编程。** Global-only 在 Math、Reasoning 的双对数仍高于基座。
+- **编程任务的收益因生成器而异。** 五种方法在 GPT Coding（42 对）的 CCA 均提高，在 Claude Coding（31 对）则从基座的 25.81% 降至 3.23%–6.45%。
 
 ![RewardBench 四类任务的 CCA 与一致率](research/five_arm_judge/figures/rewardbench_bars.svg)
 
-RewardBench 进一步覆盖对话、困难对话、安全与推理。Global-only 在四类的 CCA 均有所提高（分别由 79.05%、48.25%、75.41%、47.31% 提高至 91.34%、53.29%、78.92%、71.21%）。其中 Reasoning 混合数学和代码；部分对话与安全标签涉及偏好和安全标准，与本项目的正确性提示词存在目标差异，成绩用于统一双序协议下的对照，官方排行榜采用不同口径。
+- **RewardBench 的四类任务均有收益。** Global-only 在 Chat、Chat Hard、Safety、Reasoning 的 CCA 均高于基座，其中 Reasoning 提升 23.90 pp。这里统一采用正确性提示词与双序评测协议，部分对话、安全标签还涉及偏好和安全标准。
 
-各方法的完整指标见[领域结果](research/five_arm_judge/DOMAIN_RESULTS.md)。
+[完整领域指标](research/five_arm_judge/DOMAIN_RESULTS.md)
 
 ### 4.4 位置偏差与换序鲁棒性
 
-位置偏差从逐题换序行为和整体 A/B 偏好两个角度分析。前者衡量模型交换回答位置后仍选择同一个字母的频率，后者衡量模型在整个评测集上倾向于哪个位置。
-
 #### 固定位置选择率
 
-设双序均有效的回答对数量为 $N_v$，两次均选择 A、B 的回答对数量分别为 $N_{AA}$、$N_{BB}$：
+设双序均有效的题对数量为 $N_v$，两次均选择 A、B 的题对数量分别为 $N_{AA}$、$N_{BB}$：
 
 ```math
 P_{\rm fixed}=\frac{N_{AA}+N_{BB}}{N_v}
@@ -218,9 +223,8 @@ P_{\rm fixed}=\frac{N_{AA}+N_{BB}}{N_v}
 
 ![四个评测组的固定位置选择率](research/five_arm_judge/figures/fixed_position_bars.svg)
 
-Global-only 在内部开发集、JudgeBench GPT 和 RewardBench 上的固定位置选择率分别由基座的 44.40%、57.86%、20.56% 降至 28.06%、46.00%、18.21%，在 Claude 组则由 51.89% 升至 52.59%。PA-NoGate 同样改善了三组，并在开发集取得最低的固定位置选择率。EIS 四组均高于基座；ALC 的改善集中在开发集，三个外部组均出现退化。
-
-从 Global-only、ALC 到 EIS，四个整体评测组的固定位置选择率依次升高，与 CCA 和一致率的排序相呼应。额外局部优势在本轮训练中伴随着更频繁的换序不一致。
+- **Global-only 的逐题纠偏效果最稳定。** 相比基座，四组中三组的固定位置选择率下降，Claude 组由 51.89% 小幅升至 52.59%。PA-NoGate 同样改善三组。
+- **额外 Local Advantage 与更高的不一致率相伴。** 四组固定位置选择率均呈 Global-only < ALC < EIS 的排序。EIS 四组均比基座更差，ALC 的改善集中在开发集。
 
 #### 整体 A/B 位置偏好
 
@@ -228,29 +232,21 @@ Global-only 在内部开发集、JudgeBench GPT 和 RewardBench 上的固定位�
 D_{\rm pos}=Acc_{\rm AB}-Acc_{\rm BA}
 ```
 
+正值表示偏 A，负值表示偏 B。该指标反映两序准确率的净差；固定位置选择率衡量逐题不一致的总量。
+
 ![四个评测组的整体位置偏好](research/five_arm_judge/figures/position_gap_bars.svg)
 
-五种训练方法在三个外部评测组上均偏向 B。JudgeBench Claude 和 RewardBench 的基座位置差值绝对值分别为 16.30、1.47 pp，均小于所有训练方法。JudgeBench GPT 中，Global-only 的绝对位置差值从基座的 29.43 pp 降至 25.43 pp，同时由偏 A 转为偏 B。
-
-在开发集上，ALC 的两序准确率完全相等，但仍有 28.46% 的有效题对出现固定选位。总体偏好衡量的是 A、B 两种倾向的净差值，逐题固定选择率则记录两种行为的总量。
-
-RewardBench 上，Global-only 的双对数由 1,738 增至 2,173，无效对由 466 降至 9；固定选 A 由 236 降至 114，固定选 B 则由 282 增至 428。因此，模型的正确性和逐题换序一致性得到改善，整体偏好却向 B 倾斜。
-
-**任务难度与位置偏好。** [J4R 第 4 节及图 3](https://arxiv.org/html/2505.13346v3#S4) 发现，随着评测任务难度增加，Judge 更容易出现类似随机猜测的行为，表现为换序后选择不同的底层回答。[PA-GRPO 第 5.4–5.5 节](https://arxiv.org/html/2603.21016#S5) 也观察到复杂判断中的残余顺序敏感性，以及增加推理过程带来的一致性收益。一种直观解释是：当模型难以根据语义区分正负回答时，已有的字母或位置偏好更容易影响最终选择。
-
-[JudgeBench 原论文第 4.4 节](https://arxiv.org/html/2410.12784v2#S4.SS4) 对比了 GPT-4o 与 Claude-3.5-Sonnet 生成的回答对：GPT-4o Judge 在两组上的准确率分别为 56.6% 和 53.9%，Claude-3.5-Sonnet Judge 则为 64.3% 和 44.8%。原作者据此认为 Claude 生成的回答对整体更难区分。本实验中，基座在 Claude Math 上的平均准确率为 54.41%，低于 GPT Math 的 66.96%；Claude Reasoning 则呈相反关系（64.71% 对 52.04%）。这里的难度指正负回答的区分难度，随任务和 Judge 而变化。
-
-Claude 组中，EIS 的 AB / BA 准确率为 17.41% / 92.59%，207/270 对固定选 B，CCA 仅为 15.93%。困难回答对可能使训练中形成的 B 位置偏好更加突出。EIS 的局部优势增强与这一现象的关系见第 5.2 节。
-
-PA-NoGate 相较 Global-only，在开发集和 RewardBench 上的整体位置偏好绝对值分别由 3.56、10.52 pp 降至 0.79、9.05 pp；在 JudgeBench GPT 和 Claude 上则有所增加。其开发集固定位置选择率略有下降，但三个外部组的固定位置选择率均高于 Global-only。第 5.4 节结合一致性奖励解释这一结果。
+- **训练后外部评测普遍偏向 B。** 五种训练方法在三个外部组的差值均为负；Claude 和 RewardBench 的基座整体位置偏好绝对值小于所有训练方法。
+- **任务难度可能放大位置偏好。** [J4R §4、图 3](https://arxiv.org/html/2505.13346v3#S4) 发现困难推理任务更易出现猜测式判断和换序不一致；[PA-GRPO](https://aclanthology.org/2026.acl-long.1621/) 也讨论了复杂判断的顺序敏感性。[JudgeBench §4.4](https://arxiv.org/html/2410.12784v2#S4.SS4) 的作者认为 Claude 生成的回答对整体更难区分。本实验基座在 Claude Math 的准确率低于 GPT Math（54.41% / 66.96%），Reasoning 则相反。一种可能机制是：语义判断越困难，已有位置偏好越容易影响选择。
+- **EIS 的 B 偏好最为突出。** Claude 组有 207/270 对固定选 B，CCA 仅 15.93%。局部优势增强的机制见 §5.2。
+- **PA 的净偏好改善具有领域差异。** 相比 Global-only，PA-NoGate 在开发集、RewardBench 上更接近零，两个 JudgeBench 组则退化；三个外部组的固定位置选择率均更高。奖励冲突见 §5.4。
 
 ## 5. 机制分析
 
 ### 5.1 跨排列分组如何恢复优势信号
 
-回到 Vanilla 中 AB 全对、BA 全错的情况：局部优势全部为零，而联合计算后的全局奖励均值为 0.3，标准差为 1，两序分别获得约 +1 和 −1 的优势。
-
-训练日志中，Vanilla 和 Global-only 的非近零优势比例分别为 19.96% 和 72.12%。跨排列分组使更多 Rollout 获得非零优势，为 Global-only 相对 Vanilla 的评测收益提供了机制层面的解释。
+- **局部零方差导致优势信号消失。** AB 全对、BA 全错时，Vanilla 的优势全部为零；合并后全局均值为 0.3、标准差为 1，两序优势约为 +1 和 −1。
+- **全局分组恢复非零优势。** 训练中 Vanilla 与 Global-only 的非近零优势比例分别为 19.96% 和 72.12%，与 Global-only 的评测收益相符。
 
 ### 5.2 EIS 与 ALC 的局部修正
 
@@ -265,7 +261,7 @@ A_g=\underbrace{\frac{r-\mu_p}{\sigma_g+\epsilon}}_{W}
 A_g+wA_\ell=B+\left(1+w\frac{\sigma_g+\epsilon}{\sigma_p+\epsilon}\right)W
 ```
 
-Global-only、ALC、EIS 分别取 w=0、λ、1。额外 Local Advantage 放大序内残差，序间均值偏移的系数保持为 1。局部方差为零时 W 与 Local 均为零；全局方差为零时各项均为零。B 在同一排列内为常数，而 W 区分排列内不同采样的相对表现。
+Global-only、ALC、EIS 分别取 w=0、λ、1。额外 Local Advantage 仅放大序内残差 W，序间均值偏移 B 的系数保持为 1；局部零方差时 W 与 Local 均为零。
 
 ![局部权重、优势 RMS 与 CCA](research/five_arm_judge/figures/local_weight.png)
 
@@ -275,11 +271,9 @@ Global-only、ALC、EIS 分别取 w=0、λ、1。额外 Local Advantage 放大�
 | ALC | 0.5552 | 1.0129 | 39.02% |
 | EIS | 1 | 1.1498 | 31.29% |
 
-从 Global-only、ALC 到 EIS，平均额外局部权重和 Advantage RMS 依次增大，四个整体组的 CCA 和一致率依次下降，固定位置选择率依次升高（见 §4.4）。ALC 逐题调整权重，45.84% 的训练题达到 λ=1。细分任务上，内部 ReClor 的 ALC 表现优于 Global-only。
-
-**为什么 EIS 的位置偏好反而加重？** 本实验的有效奖励只有 +1.3 和 −0.7 两档。在混合奖励组中，Global Advantage 已为正确采样赋予正优势、错误采样赋予负优势。EIS 加入 Local Advantage 后，主要改变的是序内采样的相对权重。局部标准差越小，额外局部项对稀有采样的放大越明显；当整个排列奖励恒定时，Local Advantage 为零。EIS 的设计原本希望强化弱排列的罕见正确行为，但这种额外加权也会放大训练数据中的局部判断模式，并改变更新尺度。EIS 的最终 Advantage RMS 为 1.1498，较 Global-only 的 0.8492 高约 35.4%。
-
-从训练统计看，EIS 的 AB / BA 正确率为 51.65% / 68.73%，最终开发集变为 46.64% / 88.14%，Claude 组进一步达到 17.41% / 92.59%。这种从训练到外部评测的 B 偏好与第 5.3 节的训练收益、泛化退化现象相呼应。我们的机制假设是：额外局部加权使策略更强地适应训练中的判断模式，遇到难以区分的外部回答时，已形成的位置偏好更容易主导选择。EIS 的公式对 A、B 对称，具体偏向 B 的方向来自训练轨迹及模型原有倾向，而非公式中的字母权重。
+- **额外局部权重越大，整体外部表现越弱。** 三种方法的平均权重与实际 Advantage RMS 依次增大，四个整体组的 CCA、一致率依次下降。ALC 有 45.84% 的训练题权重饱和至 1。
+- **局部修正主要改变采样权重。** 二值有效奖励的混合组中，Global 已为正确和错误采样赋予相应正负优势。EIS 进一步放大序内差异，最终 RMS 比 Global-only 高 35.4%。
+- **EIS 的位置偏好加重假设。** EIS 的 AB / BA 正确率从训练采样的 51.65% / 68.73%，变为开发集的 46.64% / 88.14% 和 Claude 组的 17.41% / 92.59%。额外局部加权可能强化对训练判断模式的适应；遇到难以区分的外部回答时，既有位置偏好更容易主导选择。EIS 公式本身对 AB、BA 对称。
 
 ### 5.3 训练奖励与外部泛化
 
@@ -295,9 +289,8 @@ Global-only、ALC、EIS 分别取 w=0、λ、1。额外 Local Advantage 放大�
 
 <!-- END TRAINING TABLE -->
 
-EIS 和 ALC 的训练期奖励、准确率及一致率均高于 Global-only，但最终外部 CCA 更低。结合 ALC 在内部 ReClor 和外部 Reasoning 上的差异，额外局部优势可能强化了对训练分布的适应，而这些收益未能充分迁移至外部任务。
-
-训练指标为各方法整个 on-policy 训练过程的累计采样统计，外部指标为第 125 步模型的 greedy 评测结果。这种训练收益与外部表现的分离呈现出过度适应训练分布的特征。
+- **训练收益与外部泛化分离。** EIS、ALC 的训练期基础奖励和一致率均高于 Global-only，最终外部 CCA 却更低，呈现过度适应训练分布的特征。
+- **统计口径。** 训练指标为整个 on-policy 过程的累计采样，外部指标为第 125 步模型的 greedy 评测。
 
 ### 5.4 PA-NoGate 的一致性奖励
 
@@ -307,7 +300,7 @@ EIS 和 ALC 的训练期奖励、准确率及一致率均高于 Global-only，�
 | 双错 | +1 | +0.3 / +0.3 |
 | 一对一错 | −1 | +0.3 / −1.7 |
 
-一致性奖励希望抑制固定选位，让模型在 AB 和 BA 中选择同一底层回答。但稳定选对与稳定选错均获得 +1：当另一侧已经判断错误时，当前侧选对得到 +1.3−1=0.3，选错得到 −0.7+1=0.3，正确性奖励差异被完全抵消。当另一侧正确时，两者的奖励差则扩大至 4。因此，奖励在强化双对的同时，也给双错提供了额外收益。
+**奖励冲突：** 当另一侧选错时，当前侧选对的奖励为 +1.3−1=0.3，选错为 −0.7+1=0.3。一致性奖励抵消了正确性奖励差异，使稳定选错也能获得奖励收益。
 
 两种方法的训练统计如下（每臂 7,976 个采样槽，一致率及双错率均以全部槽为分母）：
 
@@ -317,13 +310,15 @@ EIS 和 ALC 的训练期奖励、准确率及一致率均高于 Global-only，�
 | 双错率 | 11.71% | 18.05% |
 | 一致率 | 40.84% | 60.72% |
 
-PA-NoGate 的训练一致率提高约 19.88 pp，其中双错率提高约 6.34 pp。在 4,843 个获得正一致性奖励的训练槽中，1,440 个为双错，占 29.73%。这体现了当前奖励对正确一致与错误一致的共同强化。
+- **训练一致率提高，同时双错增加。** PA-NoGate 的一致率提高 19.88 pp，其中双错率贡献 6.34 pp。获得正一致性奖励的槽中，29.73% 为双错。
 
 ![PA 一致性奖励与行为转移](research/five_arm_judge/figures/pa_consistency.png)
 
-最终评测中，PA-NoGate 在开发集的全对分母一致率为 72.33%，略高于 Global-only 的 71.94%；在 JudgeBench GPT、Claude 和 RewardBench 上分别为 48.29%、44.44%、78.86%，低于 Global-only 的 54.00%、47.41%、81.54%。三个外部组的双错数分别为 55、44、261，而 Global-only 为 61、45、261。训练期间双错率的增长并未延续至最终外部评测。
+- **外部收益不足。** PA-NoGate 在开发集一致率略高于 Global-only，三个外部组却均落后；外部双错数也未增加。
+- **外部 CCA 损失主要来自固定选位与无效输出。** RewardBench 中，PA-NoGate 丢失 134 个原双对、新增 54 个；丢失中 90 个转为固定选位、40 个出现无效判断、4 个转为双错。
 
-RewardBench 中，PA-NoGate 相对 Global-only 丢失 134 个原双对、新增 54 个双对；丢失中 90 个转为固定选位、40 个出现无效判断、4 个转为双错。外部 CCA 的实际损失主要来自固定选位和无效输出。
+<details>
+<summary>PA-NoGate 与 Global-only 的配对 bootstrap 结果</summary>
 
 | PA−Global CCA 差值 | 差值 (pp) | 题干聚类 bootstrap 95% 区间 |
 | --- | ---: | --- |
@@ -331,7 +326,7 @@ RewardBench 中，PA-NoGate 相对 Global-only 丢失 134 个原双对、新增 
 | JudgeBench Claude | −2.59 | [−5.93, +0.37] |
 | RewardBench | −2.68 | [−3.58, −1.79] |
 
-PA-NoGate 在训练期间提高了一致性，但一致性奖励与正确性奖励的冲突提供了一种解释：模型可以通过稳定选错获得部分奖励收益，训练一致性的提升不全来自正确判断。最终外部评测则体现为较低的 CCA 和一致率。上表为题干聚类配对 bootstrap 区间。
+</details>
 
 ## 6. 讨论与后续工作
 
