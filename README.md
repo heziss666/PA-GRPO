@@ -233,8 +233,8 @@ P_{\rm fixed}=\frac{N_{AA}+N_{BB}}{N_v}
 
 ![四个评测组的固定位置选择率](research/five_arm_judge/figures/fixed_position_bars.svg)
 
-- **Global-only 在多数评测组减少了固定选位。** 开发集、JudgeBench GPT 和 RewardBench 均较基座有所改善，其中 GPT 从 57.86% 降至 46.00%；Claude 组则由 51.89% 小幅升至 52.59%。PA-NoGate 同样改善了三组，但三个外部组均不及 Global-only。
-- **额外局部优势与更严重的换序不一致相伴。** 四组固定位置选择率均呈 Global-only < ALC < EIS 的排序。EIS 在四组中均比基座更差，ALC 的改善集中于内部开发集。这一趋势与 CCA 的排序相反，将在第 5.2 节结合 Advantage 设计分析。
+- **Global-only 在多数评测组减少了固定选位。** 开发集、JudgeBench GPT 和 RewardBench 均较基座有所改善，其中 GPT 从 57.86% 降至 46.00%；Claude 组则由 51.89% 小幅升至 52.59%。PA-NoGate 同样改善了三组，但三个外部组均不及 Global-only。尽管 PA-NoGate 额外引入了一致性奖励来减少固定选位，其训练阶段的一致率提升却未能充分迁移到外部任务。这与奖励设计同时鼓励双对和双错有关，具体分析见第 5.4 节。
+- **额外局部优势与更严重的换序不一致相伴。** 四组固定位置选择率均呈 Global-only < ALC < EIS 的排序。EIS 在四组中均比基座更差，ALC 的改善集中于内部开发集。这一趋势与此前观察到的 CCA 变化相符：额外局部优势越强，固定位置选择率越高，CCA 越低。第 5.2 节将结合 Advantage 设计分析这一现象。
 
 #### 整体 A/B 位置偏好
 
