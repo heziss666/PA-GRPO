@@ -217,7 +217,7 @@ ReClor 主要考察自然语言论证中的假设、推理漏洞及论证关系�
 
 ![RewardBench 四类任务的 CCA 与一致率](research/five_arm_judge/figures/rewardbench_bars.svg)
 
-- **跨领域迁移也可以产生广泛收益。** Global-only 在 RewardBench 的 Chat、Chat Hard、Safety 和 Reasoning 四类任务上均取得 CCA 提升，其中 Reasoning 提高 23.90 pp。与 JudgeBench Claude 的退化相对照，这说明训练能够改善部分其他领域的判断与换序稳定性，但收益随外部任务和回答分布而变化。RewardBench 部分对话与安全标签还涉及偏好和安全标准，本实验统一使用正确性提示词进行比较。
+- **跨领域迁移也可以产生广泛收益。** Global-only 在 RewardBench 的 Chat、Chat Hard、Safety 和 Reasoning 四类任务上均取得 CCA 提升，其中 Reasoning 提高 23.90 pp。与 JudgeBench Claude 的退化相对照，这说明训练能够改善部分其他领域的判断与换序稳定性，但收益随外部任务和回答分布而变化。
 
 [完整领域指标](research/five_arm_judge/DOMAIN_RESULTS.md)
 
