@@ -20,7 +20,6 @@
 - [完整结果表与关键图](RESULTS.md)
 - [领域分组与双序指标](DOMAIN_RESULTS.md)
 - [局限、独立终评与后续研究优先级](LIMITATIONS_AND_FUTURE_WORK.md)
-- [简历表述](RESUME_PROJECT.md) · [面试问答](INTERVIEW_QA.md)
 
 ## 项目结构
 
