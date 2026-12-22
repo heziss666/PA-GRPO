@@ -313,6 +313,8 @@ Global-only、ALC、EIS 分别取 w=0、λ、1。W 衡量采样相对于本排�
 
 </details>
 
+开发集 CCA 的五分类分解和配对统计检验见[五臂结果](research/five_arm_judge/RESULTS.md)。在 253 对开发集上，PA-NoGate 的 CCA 最高（59.68%），但配对检验显示，只有 EIS 的 CCA 显著低于其余四种方法；Vanilla、Global-only、ALC 与 PA-NoGate 之间的差异均未达到显著水平。该结果仅反映当前单 seed checkpoint 在开发集上的表现，不能据此判断跨随机种子的稳定性。
+
 ### 5.4 PA-NoGate 的一致性奖励
 
 PA-NoGate 在 Global-only 的基础上加入一致性奖励，希望模型在交换回答位置后仍选择同一份回答。这里重点考察额外奖励是否同时改善一致率和 CCA。
