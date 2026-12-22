@@ -313,6 +313,10 @@ Global-only、ALC、EIS 分别取 w=0、λ、1。W 衡量采样相对于本排�
 
 </details>
 
+五臂训练轨迹已补齐至每种方法 125 步，共 625 条记录。完整训练过程见下图，逐步数据可从 [五臂训练 CSV](research/five_arm_judge/results/TRAJECTORY_METRICS_ALL_ARMS.csv) 查看。
+
+![五臂完整训练曲线](research/five_arm_judge/results/training_curves/fig6_summary.svg)
+
 开发集 CCA 的五分类分解和配对统计检验见[五臂结果](research/five_arm_judge/RESULTS.md)。在 253 对开发集上，PA-NoGate 的 CCA 最高（59.68%），但配对检验显示，只有 EIS 的 CCA 显著低于其余四种方法；Vanilla、Global-only、ALC 与 PA-NoGate 之间的差异均未达到显著水平。该结果仅反映当前单 seed checkpoint 在开发集上的表现，不能据此判断跨随机种子的稳定性。
 
 ### 5.4 PA-NoGate 的一致性奖励

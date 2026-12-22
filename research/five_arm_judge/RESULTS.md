@@ -33,7 +33,15 @@ CCA 按双序均正确的回答对计。平均准确率按单次判断计，无�
 - **Cochran's Q**（五种训练方法，253 对）：Q = 59.9103，df = 4，p = 3.03 × 10⁻¹²，整体差异显著。
 - **McNemar 精确检验 + Holm 校正**（10 组两两比较）：EIS 的 CCA 显著低于其余四种方法；Vanilla、Global-only、ALC 与 PA-NoGate 之间均未发现显著差异（校正后 p ≥ 0.8598）。
 
-逐题分类与检验统计量见 [CCA 五分类 CSV](results/cca_decomposition_summary.csv) 和 [配对统计检验 CSV](results/cca_statistical_tests.csv)。以上结果仅描述当前单 seed checkpoint 在当前开发集上的表现，不代表跨 seed 的稳定优势。
+逐题分类与检验统计量见 [CCA 五分类 CSV](results/cca_decomposition_summary.csv)、[配对统计检验 CSV](results/cca_statistical_tests.csv) 和 [开发集 Bootstrap 区间](results/cca_bootstrap_comparisons.csv)。固定选位率在 CCA CSV 中分别按全部题目和有效配对数计算。以上结果仅描述当前单 seed checkpoint 在当前开发集上的表现，不代表跨 seed 的稳定优势。
+
+### 五臂完整训练曲线
+
+五种方法均记录了完整的 125 个训练 step，共 625 条记录。下图汇总了训练准确率、rolling-16 准确率、训练奖励、AB/BA 分歧、Advantage RMS 等训练指标；逐步数据见 [TRAJECTORY_METRICS_ALL_ARMS.csv](results/TRAJECTORY_METRICS_ALL_ARMS.csv)。
+
+![五臂完整训练曲线汇总](results/training_curves/fig6_summary.svg)
+
+单项曲线：[训练准确率](results/training_curves/fig1_training_accuracy.svg) · [Rolling-16 准确率](results/training_curves/fig2_rolling16_accuracy.svg) · [训练奖励](results/training_curves/fig3_training_reward.svg) · [AB/BA 分歧](results/training_curves/fig4_abba_disagreement.svg) · [Advantage RMS](results/training_curves/fig5_advantage_rms.svg)。
 
 ## JudgeBench GPT
 
@@ -89,6 +97,6 @@ CCA 按双序均正确的回答对计。平均准确率按单次判断计，无�
 |JudgeBench Claude|269|-2.59|[-5.93, +0.37]|
 |RewardBench|2733|-2.68|[-3.58, -1.79]|
 
-每组重采样 10,000 次，seed 42。JudgeBench 两组共享 91 个规范化题干。开发集 ALC−EIS 为 +15.81 pp [9.88, 21.74]，ALC−Global-only 为 −0.79 pp [−5.53, 3.95]。这些区间反映题目抽样波动，跨训练 seed 波动仍未知。
+每组重采样 10,000 次，seed 42。JudgeBench 两组共享 91 个规范化题干。开发集 ALC−EIS 为 +15.81 pp [10.28, 21.74]，ALC−Global-only 为 −0.79 pp [−5.53, 3.95]。这些区间反映题目抽样波动，跨训练 seed 波动仍未知。
 
 完整分组汇总和训练统计见 [聚合数据](results/aggregate.json)。公式、分母和缺失项见 [实验报告](FINAL_REPORT.md)。
