@@ -1,0 +1,6 @@
+comparison,observed_cca_diff,bootstrap_ci95_low,bootstrap_ci95_high
+Global-only - Vanilla,0.031621,-0.019763,0.083004
+PA-NoGate - Global-only,0.007905,-0.039526,0.055336
+ALC - Global-only,-0.007905,-0.055336,0.039526
+PA-NoGate - ALC,0.01581,-0.019763,0.051383
+ALC - EIS,0.158103,0.102767,0.217391
