@@ -3,7 +3,7 @@ import {readFileSync,writeFileSync} from "node:fs";
 import {fileURLToPath} from "node:url";
 import {dirname,resolve} from "node:path";
 function renderPosition(data){
- const modes=["base","local_only","global_only","eis","alc","pa_controlled"], names=["Base","Vanilla","Global-only","EIS","ALC","PA-NoGate"], colors=["#8995a7","#5893af","#00746c","#b55035","#6653a0","#9b691b"];
+ const modes=["base","local_only","global_only","eis","alc","pa_controlled"], names=["Base","Vanilla","Global-only","EIS","ALC","PA"], colors=["#8995a7","#5893af","#00746c","#b55035","#6653a0","#9b691b"];
  const groups=[["dev","内部开发集"],["gpt","JudgeBench GPT"],["claude","JudgeBench Claude"],["rewardbench","RewardBench"]];
  const rows=groups.map(([g,label])=>({g,label,values:modes.map(m=>{
   let n,v,c,w,f,aa=0,bb=0,gap;

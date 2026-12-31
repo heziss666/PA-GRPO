@@ -2187,7 +2187,7 @@ L 581.563447 203.590068
 " clip-path="url(#p4661586cbd)" style="fill: none; stroke: #9467bd; stroke-width: 1.9; stroke-linecap: square"/>
    </g>
    <g id="text_17">
-    <!-- 注：PA-NoGate 的 RMS 基于加一致性项后的奖励；EIS/ALC 的 final 优势含局部放大项，RMS 天然更高 -->
+    <!-- 注：PA 的 RMS 基于加一致性项后的奖励；EIS/ALC 的 final 优势含局部放大项，RMS 天然更高 -->
     <g style="fill: #666666" transform="translate(222.299572 329.533071) scale(0.076 -0.076)">
      <defs>
       <path id="MicrosoftYaHei-868" d="M 1625 16 
@@ -3454,65 +3454,58 @@ z
      <use xlink:href="#MicrosoftYaHei-379" transform="translate(100 0)"/>
      <use xlink:href="#MicrosoftYaHei-36" transform="translate(200 0)"/>
      <use xlink:href="#MicrosoftYaHei-27" transform="translate(252.84375 0)"/>
-     <use xlink:href="#MicrosoftYaHei-13" transform="translate(323.203125 0)"/>
-     <use xlink:href="#MicrosoftYaHei-34" transform="translate(366.46875 0)"/>
-     <use xlink:href="#MicrosoftYaHei-55" transform="translate(447.765625 0)"/>
-     <use xlink:href="#MicrosoftYaHei-2d" transform="translate(511.34375 0)"/>
-     <use xlink:href="#MicrosoftYaHei-47" transform="translate(585.703125 0)"/>
-     <use xlink:href="#MicrosoftYaHei-5a" transform="translate(640.984375 0)"/>
-     <use xlink:href="#MicrosoftYaHei-4b" transform="translate(677.40625 0)"/>
-     <use xlink:href="#MicrosoftYaHei-3" transform="translate(734.140625 0)"/>
-     <use xlink:href="#MicrosoftYaHei-919" transform="translate(763.734375 0)"/>
-     <use xlink:href="#MicrosoftYaHei-3" transform="translate(863.734375 0)"/>
-     <use xlink:href="#MicrosoftYaHei-38" transform="translate(893.328125 0)"/>
-     <use xlink:href="#MicrosoftYaHei-33" transform="translate(958.609375 0)"/>
-     <use xlink:href="#MicrosoftYaHei-39" transform="translate(1056.3125 0)"/>
-     <use xlink:href="#MicrosoftYaHei-3" transform="translate(1114.03125 0)"/>
-     <use xlink:href="#MicrosoftYaHei-5c2" transform="translate(1143.625 0)"/>
-     <use xlink:href="#MicrosoftYaHei-439" transform="translate(1243.625 0)"/>
-     <use xlink:href="#MicrosoftYaHei-506" transform="translate(1343.625 0)"/>
-     <use xlink:href="#MicrosoftYaHei-25b2" transform="translate(1443.625 0)"/>
-     <use xlink:href="#MicrosoftYaHei-a1a" transform="translate(1543.625 0)"/>
-     <use xlink:href="#MicrosoftYaHei-6c5" transform="translate(1643.625 0)"/>
-     <use xlink:href="#MicrosoftYaHei-bbe" transform="translate(1743.625 0)"/>
-     <use xlink:href="#MicrosoftYaHei-565" transform="translate(1843.625 0)"/>
-     <use xlink:href="#MicrosoftYaHei-919" transform="translate(1943.625 0)"/>
-     <use xlink:href="#MicrosoftYaHei-5eb" transform="translate(2043.625 0)"/>
-     <use xlink:href="#MicrosoftYaHei-50b" transform="translate(2143.625 0)"/>
-     <use xlink:href="#MicrosoftYaHei-37a" transform="translate(2243.625 0)"/>
-     <use xlink:href="#MicrosoftYaHei-2b" transform="translate(2343.625 0)"/>
-     <use xlink:href="#MicrosoftYaHei-2f" transform="translate(2398.609375 0)"/>
-     <use xlink:href="#MicrosoftYaHei-39" transform="translate(2428 0)"/>
-     <use xlink:href="#MicrosoftYaHei-15" transform="translate(2485.71875 0)"/>
-     <use xlink:href="#MicrosoftYaHei-27" transform="translate(2528.4375 0)"/>
-     <use xlink:href="#MicrosoftYaHei-32" transform="translate(2598.796875 0)"/>
-     <use xlink:href="#MicrosoftYaHei-29" transform="translate(2646.640625 0)"/>
-     <use xlink:href="#MicrosoftYaHei-3" transform="translate(2713.53125 0)"/>
-     <use xlink:href="#MicrosoftYaHei-919" transform="translate(2743.125 0)"/>
-     <use xlink:href="#MicrosoftYaHei-3" transform="translate(2843.125 0)"/>
-     <use xlink:href="#MicrosoftYaHei-4c" transform="translate(2872.71875 0)"/>
-     <use xlink:href="#MicrosoftYaHei-4f" transform="translate(2907.390625 0)"/>
-     <use xlink:href="#MicrosoftYaHei-54" transform="translate(2934 0)"/>
-     <use xlink:href="#MicrosoftYaHei-47" transform="translate(2995.625 0)"/>
-     <use xlink:href="#MicrosoftYaHei-52" transform="translate(3050.90625 0)"/>
-     <use xlink:href="#MicrosoftYaHei-3" transform="translate(3077.515625 0)"/>
-     <use xlink:href="#MicrosoftYaHei-469" transform="translate(3107.109375 0)"/>
-     <use xlink:href="#MicrosoftYaHei-50e" transform="translate(3207.109375 0)"/>
-     <use xlink:href="#MicrosoftYaHei-56d" transform="translate(3307.109375 0)"/>
-     <use xlink:href="#MicrosoftYaHei-642" transform="translate(3407.109375 0)"/>
-     <use xlink:href="#MicrosoftYaHei-b42" transform="translate(3507.109375 0)"/>
-     <use xlink:href="#MicrosoftYaHei-779" transform="translate(3607.109375 0)"/>
-     <use xlink:href="#MicrosoftYaHei-5dd" transform="translate(3707.109375 0)"/>
-     <use xlink:href="#MicrosoftYaHei-bbe" transform="translate(3807.109375 0)"/>
-     <use xlink:href="#MicrosoftYaHei-36b" transform="translate(3907.109375 0)"/>
-     <use xlink:href="#MicrosoftYaHei-38" transform="translate(4007.109375 0)"/>
-     <use xlink:href="#MicrosoftYaHei-33" transform="translate(4072.390625 0)"/>
-     <use xlink:href="#MicrosoftYaHei-39" transform="translate(4170.09375 0)"/>
-     <use xlink:href="#MicrosoftYaHei-3" transform="translate(4227.8125 0)"/>
-     <use xlink:href="#MicrosoftYaHei-5de" transform="translate(4257.40625 0)"/>
-     <use xlink:href="#MicrosoftYaHei-8c0" transform="translate(4357.40625 0)"/>
-     <use xlink:href="#MicrosoftYaHei-7be" transform="translate(4457.40625 0)"/>
-     <use xlink:href="#MicrosoftYaHei-be4" transform="translate(4557.40625 0)"/>
+     <use xlink:href="#MicrosoftYaHei-3" transform="translate(323.203125 0)"/>
+     <use xlink:href="#MicrosoftYaHei-919" transform="translate(352.796875 0)"/>
+     <use xlink:href="#MicrosoftYaHei-3" transform="translate(452.796875 0)"/>
+     <use xlink:href="#MicrosoftYaHei-38" transform="translate(482.390625 0)"/>
+     <use xlink:href="#MicrosoftYaHei-33" transform="translate(547.671875 0)"/>
+     <use xlink:href="#MicrosoftYaHei-39" transform="translate(645.375 0)"/>
+     <use xlink:href="#MicrosoftYaHei-3" transform="translate(703.09375 0)"/>
+     <use xlink:href="#MicrosoftYaHei-5c2" transform="translate(732.6875 0)"/>
+     <use xlink:href="#MicrosoftYaHei-439" transform="translate(832.6875 0)"/>
+     <use xlink:href="#MicrosoftYaHei-506" transform="translate(932.6875 0)"/>
+     <use xlink:href="#MicrosoftYaHei-25b2" transform="translate(1032.6875 0)"/>
+     <use xlink:href="#MicrosoftYaHei-a1a" transform="translate(1132.6875 0)"/>
+     <use xlink:href="#MicrosoftYaHei-6c5" transform="translate(1232.6875 0)"/>
+     <use xlink:href="#MicrosoftYaHei-bbe" transform="translate(1332.6875 0)"/>
+     <use xlink:href="#MicrosoftYaHei-565" transform="translate(1432.6875 0)"/>
+     <use xlink:href="#MicrosoftYaHei-919" transform="translate(1532.6875 0)"/>
+     <use xlink:href="#MicrosoftYaHei-5eb" transform="translate(1632.6875 0)"/>
+     <use xlink:href="#MicrosoftYaHei-50b" transform="translate(1732.6875 0)"/>
+     <use xlink:href="#MicrosoftYaHei-37a" transform="translate(1832.6875 0)"/>
+     <use xlink:href="#MicrosoftYaHei-2b" transform="translate(1932.6875 0)"/>
+     <use xlink:href="#MicrosoftYaHei-2f" transform="translate(1987.671875 0)"/>
+     <use xlink:href="#MicrosoftYaHei-39" transform="translate(2017.0625 0)"/>
+     <use xlink:href="#MicrosoftYaHei-15" transform="translate(2074.78125 0)"/>
+     <use xlink:href="#MicrosoftYaHei-27" transform="translate(2117.5 0)"/>
+     <use xlink:href="#MicrosoftYaHei-32" transform="translate(2187.859375 0)"/>
+     <use xlink:href="#MicrosoftYaHei-29" transform="translate(2235.703125 0)"/>
+     <use xlink:href="#MicrosoftYaHei-3" transform="translate(2302.59375 0)"/>
+     <use xlink:href="#MicrosoftYaHei-919" transform="translate(2332.1875 0)"/>
+     <use xlink:href="#MicrosoftYaHei-3" transform="translate(2432.1875 0)"/>
+     <use xlink:href="#MicrosoftYaHei-4c" transform="translate(2461.78125 0)"/>
+     <use xlink:href="#MicrosoftYaHei-4f" transform="translate(2496.453125 0)"/>
+     <use xlink:href="#MicrosoftYaHei-54" transform="translate(2523.0625 0)"/>
+     <use xlink:href="#MicrosoftYaHei-47" transform="translate(2584.6875 0)"/>
+     <use xlink:href="#MicrosoftYaHei-52" transform="translate(2639.96875 0)"/>
+     <use xlink:href="#MicrosoftYaHei-3" transform="translate(2666.578125 0)"/>
+     <use xlink:href="#MicrosoftYaHei-469" transform="translate(2696.171875 0)"/>
+     <use xlink:href="#MicrosoftYaHei-50e" transform="translate(2796.171875 0)"/>
+     <use xlink:href="#MicrosoftYaHei-56d" transform="translate(2896.171875 0)"/>
+     <use xlink:href="#MicrosoftYaHei-642" transform="translate(2996.171875 0)"/>
+     <use xlink:href="#MicrosoftYaHei-b42" transform="translate(3096.171875 0)"/>
+     <use xlink:href="#MicrosoftYaHei-779" transform="translate(3196.171875 0)"/>
+     <use xlink:href="#MicrosoftYaHei-5dd" transform="translate(3296.171875 0)"/>
+     <use xlink:href="#MicrosoftYaHei-bbe" transform="translate(3396.171875 0)"/>
+     <use xlink:href="#MicrosoftYaHei-36b" transform="translate(3496.171875 0)"/>
+     <use xlink:href="#MicrosoftYaHei-38" transform="translate(3596.171875 0)"/>
+     <use xlink:href="#MicrosoftYaHei-33" transform="translate(3661.453125 0)"/>
+     <use xlink:href="#MicrosoftYaHei-39" transform="translate(3759.15625 0)"/>
+     <use xlink:href="#MicrosoftYaHei-3" transform="translate(3816.875 0)"/>
+     <use xlink:href="#MicrosoftYaHei-5de" transform="translate(3846.46875 0)"/>
+     <use xlink:href="#MicrosoftYaHei-8c0" transform="translate(3946.46875 0)"/>
+     <use xlink:href="#MicrosoftYaHei-7be" transform="translate(4046.46875 0)"/>
+     <use xlink:href="#MicrosoftYaHei-be4" transform="translate(4146.46875 0)"/>
     </g>
    </g>
    <g id="text_18">
@@ -4330,33 +4323,26 @@ L 443.816416 96.561123
 " style="fill: none; stroke: #9467bd; stroke-width: 1.9; stroke-linecap: square"/>
     </g>
     <g id="text_23">
-     <!-- PA-NoGate (pa_controlled) -->
+     <!-- PA (pa_controlled) -->
      <g transform="translate(451.416416 99.886123) scale(0.095 -0.095)">
       <use xlink:href="#MicrosoftYaHei-36"/>
       <use xlink:href="#MicrosoftYaHei-27" transform="translate(52.84375 0)"/>
-      <use xlink:href="#MicrosoftYaHei-13" transform="translate(123.203125 0)"/>
-      <use xlink:href="#MicrosoftYaHei-34" transform="translate(166.46875 0)"/>
-      <use xlink:href="#MicrosoftYaHei-55" transform="translate(247.765625 0)"/>
-      <use xlink:href="#MicrosoftYaHei-2d" transform="translate(311.34375 0)"/>
-      <use xlink:href="#MicrosoftYaHei-47" transform="translate(385.703125 0)"/>
-      <use xlink:href="#MicrosoftYaHei-5a" transform="translate(440.984375 0)"/>
-      <use xlink:href="#MicrosoftYaHei-4b" transform="translate(477.40625 0)"/>
-      <use xlink:href="#MicrosoftYaHei-3" transform="translate(534.140625 0)"/>
-      <use xlink:href="#MicrosoftYaHei-e" transform="translate(563.734375 0)"/>
-      <use xlink:href="#MicrosoftYaHei-56" transform="translate(597.140625 0)"/>
-      <use xlink:href="#MicrosoftYaHei-47" transform="translate(659.59375 0)"/>
-      <use xlink:href="#MicrosoftYaHei-45" transform="translate(714.875 0)"/>
-      <use xlink:href="#MicrosoftYaHei-49" transform="translate(759.703125 0)"/>
-      <use xlink:href="#MicrosoftYaHei-55" transform="translate(809.84375 0)"/>
-      <use xlink:href="#MicrosoftYaHei-54" transform="translate(873.421875 0)"/>
-      <use xlink:href="#MicrosoftYaHei-5a" transform="translate(935.046875 0)"/>
-      <use xlink:href="#MicrosoftYaHei-58" transform="translate(972.296875 0)"/>
-      <use xlink:href="#MicrosoftYaHei-55" transform="translate(1009.0625 0)"/>
-      <use xlink:href="#MicrosoftYaHei-52" transform="translate(1072.640625 0)"/>
-      <use xlink:href="#MicrosoftYaHei-52" transform="translate(1099.25 0)"/>
-      <use xlink:href="#MicrosoftYaHei-4b" transform="translate(1125.859375 0)"/>
-      <use xlink:href="#MicrosoftYaHei-4a" transform="translate(1182.59375 0)"/>
-      <use xlink:href="#MicrosoftYaHei-f" transform="translate(1246.5625 0)"/>
+      <use xlink:href="#MicrosoftYaHei-3" transform="translate(123.203125 0)"/>
+      <use xlink:href="#MicrosoftYaHei-e" transform="translate(152.796875 0)"/>
+      <use xlink:href="#MicrosoftYaHei-56" transform="translate(186.203125 0)"/>
+      <use xlink:href="#MicrosoftYaHei-47" transform="translate(248.65625 0)"/>
+      <use xlink:href="#MicrosoftYaHei-45" transform="translate(303.9375 0)"/>
+      <use xlink:href="#MicrosoftYaHei-49" transform="translate(348.765625 0)"/>
+      <use xlink:href="#MicrosoftYaHei-55" transform="translate(398.90625 0)"/>
+      <use xlink:href="#MicrosoftYaHei-54" transform="translate(462.484375 0)"/>
+      <use xlink:href="#MicrosoftYaHei-5a" transform="translate(524.109375 0)"/>
+      <use xlink:href="#MicrosoftYaHei-58" transform="translate(561.359375 0)"/>
+      <use xlink:href="#MicrosoftYaHei-55" transform="translate(598.125 0)"/>
+      <use xlink:href="#MicrosoftYaHei-52" transform="translate(661.703125 0)"/>
+      <use xlink:href="#MicrosoftYaHei-52" transform="translate(688.3125 0)"/>
+      <use xlink:href="#MicrosoftYaHei-4b" transform="translate(714.921875 0)"/>
+      <use xlink:href="#MicrosoftYaHei-4a" transform="translate(771.65625 0)"/>
+      <use xlink:href="#MicrosoftYaHei-f" transform="translate(835.625 0)"/>
      </g>
     </g>
    </g>

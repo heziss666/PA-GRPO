@@ -4,7 +4,7 @@ import {fileURLToPath} from "node:url";
 import {dirname,resolve} from "node:path";
 function renderAll(doc){
 const groups=new Map();for(const l of doc.split("\n")){if(!l.startsWith("|"))continue;const a=l.split("|").slice(1,-1);if(a.length!==8||! /^\d+$/.test(a[2]))continue;const [m,g,n,cca,acc,cons]=a;const data={m,g,n:+n,cca:parseFloat(cca),acc:parseFloat(acc),cons:parseFloat(cons)};if(!groups.has(g))groups.set(g,[]);groups.get(g).push(data);}
-const modes=["基座","Vanilla GRPO","Global-only","EIS","ALC","PA-NoGate"], names=["Base","Vanilla","Global","EIS","ALC","PA-NoGate"], colors=["#8995a7","#5893af","#00746c","#b55035","#6653a0","#9b691b"];
+const modes=["基座","Vanilla GRPO","Global-only","EIS","ALC","PA"], names=["Base","Vanilla","Global","EIS","ALC","PA"], colors=["#8995a7","#5893af","#00746c","#b55035","#6653a0","#9b691b"];
 const xml=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
 const sets=[
 ["overall_bars.svg","整体评测 · CCA 与换序一致率",["开发集","JudgeBench GPT","JudgeBench Claude","RewardBench"]],

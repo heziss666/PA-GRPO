@@ -14,7 +14,7 @@ from matplotlib.font_manager import get_font_names
 
 ROOT = Path(__file__).resolve().parents[1]
 MODES = ("base", "local_only", "global_only", "eis", "alc", "pa_controlled")
-LABELS = ("基座", "Vanilla GRPO", "Global-only", "EIS", "ALC", "PA-NoGate")
+LABELS = ("基座", "Vanilla GRPO", "Global-only", "EIS", "ALC", "PA")
 GROUPS = ("dev", "gpt", "claude", "rewardbench")
 GROUP_LABELS = ("开发集", "JudgeBench GPT", "JudgeBench Claude", "RewardBench")
 COLORS = ("#68798B", "#86A3AA", "#00746C", "#B55035", "#574A97", "#9B691B")
@@ -278,7 +278,7 @@ def pa_diagnostics(data):
         left = [a+b for a,b in zip(left,values)]
     for j, (group, lost) in enumerate(zip(GROUPS[1:], all_lost)):
         chart.text(lost+3, j, f"−{lost} / +{transitions[group]['gained']}", va="center", fontsize=10)
-    chart.set(xlim=(0,max(all_lost)*1.28), xlabel="丢失的双对数（右侧标注新增数）", title="Global-only 到 PA-NoGate 的结果变化")
+    chart.set(xlim=(0,max(all_lost)*1.28), xlabel="丢失的双对数（右侧标注新增数）", title="Global-only 到 PA 的结果变化")
     chart.invert_yaxis()
     chart.legend(ncols=3, loc="upper center", bbox_to_anchor=(.5,-.21), frameon=False, fontsize=9)
     save(fig,"pa_consistency.png")

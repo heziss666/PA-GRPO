@@ -11,7 +11,7 @@ configure_chinese_font()
 ROOT = Path(__file__).resolve().parents[1]
 data = json.loads((ROOT/"results/aggregate.json").read_bytes())
 arms = ("base","local_only","global_only","eis","alc","pa_controlled")
-names = ("基座","Vanilla GRPO","Global-only","EIS","ALC","PA-NoGate")
+names = ("基座","Vanilla GRPO","Global-only","EIS","ALC","PA")
 groups = ("gpt","claude","rewardbench")
 headers = ("JudgeBench GPT","JudgeBench Claude","RewardBench")
 lines = ["# 五臂结果与冻结基座", "",
@@ -65,7 +65,7 @@ rows=[]
 for g,h in zip(groups,headers):
     v=data["pa_minus_global"][g]
     rows.append([h,v["unique_prompts"],f"{100*v['delta']:+.2f}",f"[{100*v['ci95'][0]:+.2f}, {100*v['ci95'][1]:+.2f}]"])
-table("PA-NoGate 相对 Global-only 的 CCA 差值（百分点）",
+table("PA 相对 Global-only 的 CCA 差值（百分点）",
       ["公开分组","独立规范化题干","差值","按题干配对 bootstrap 95% 区间"], rows)
 lines.extend(["每组重采样 10,000 次，seed 42。JudgeBench 两组共享 91 个规范化题干。开发集 ALC−EIS 为 +15.81 pp [9.88, 21.74]，ALC−Global-only 为 −0.79 pp [−5.53, 3.95]。这些区间反映题目抽样波动，跨训练 seed 波动仍未知。","",
 "完整分组汇总和训练统计见 [聚合数据](results/aggregate.json)。公式、分母和缺失项见 [实验报告](FINAL_REPORT.md)。"])
